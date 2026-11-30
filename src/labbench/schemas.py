@@ -140,7 +140,7 @@ class Box(BaseModel):
 
 
 class CellBox(BaseModel):
-    cell_id: str  # "<test_id>|<date>|<field>", field in {name, value, unit, range, flag}
+    cell_id: str  # "<test_id>|<date>|<field>", field in {name, value, printed, unit, range, flag}
     box: Box
     text: str  # text as rendered
 

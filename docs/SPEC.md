@@ -45,9 +45,9 @@ analysis/ ──► data/reports/ (tables, curves, significance tests)
 Input: `seed`, knob settings. Output: `PatientRecord` (see `schemas.py`).
 
 - Synthetic patient: name (Faker), sex, date of birth, patient ID, ordering physician, lab name + address.
-- Each **lab** (one per record) has its own reference ranges: catalogue range jittered by ±0–10%, rounded to the test's decimals. This is why level-3 questions say "this lab's range".
+- Each **lab** (one per record) has its own reference ranges: each catalogue bound shifted by up to ±10% of the range **width** (a lower bound of 0 stays 0), rounded to the test's decimals. This is why level-3 questions say "this lab's range".
 - `n_dates` collection dates (cumulative report, one column per date), 1–5, spread over ≤18 months, report date = latest collection date + 1–5 days.
-- 12–30 tests drawn from panels in `generate/catalog.yaml`. Values sampled per test distribution; ~20–35% of values pushed outside the range so flags occur.
+- 12–30 tests drawn from panels in `generate/catalog.yaml` (`n_tests`, default 12; the catalogue currently has 17 tests, so >17 needs a bigger catalogue). Values sampled per test distribution; ~20–35% of values pushed outside the range so flags occur.
 - Flags: `H` if value > ref_high, `L` if value < ref_low, else empty. Computed, never sampled.
 - Handwritten corrections (knob): for k results, the printed value is struck through and a corrected value handwritten beside it. **The corrected value is the true value.** The record stores both (`printed_value`, `value`).
 
@@ -74,7 +74,7 @@ Rules:
 ## 5. Renderer (`render/render.py`, `render/degrade.py`)
 
 - Jinja2 HTML templates in `render/templates/` → PDF via Playwright (Chromium) → PNG via pypdfium2 at the `dpi` knob.
-- Every table cell gets a stable `data-cell="<test_id>|<date>|<field>"` attribute; the renderer records each cell's page and bounding box (from the PDF via Playwright layout, or from pdfplumber after printing) into a **RenderManifest**. The manifest also lists **overlay boxes** (stamps, signatures, handwriting) with page + bbox.
+- Every table cell gets a stable `data-cell="<test_id>|<date>|<field>"` id (field ∈ name, value, printed, unit, range, flag; `printed` = struck-through original; row-level fields leave `<date>` empty; also `patient|<field>` and `header|<date>`). Boxes are measured from the PDF itself: a second print wraps each cell in an invisible link, Chromium writes the link rectangles into that PDF, pdfplumber reads them back and checks each box contains the expected text. The published PDF is the link-free print (same layout, verified by test), so internal ids never leak. Results go into a **RenderManifest**. The manifest also lists **overlay boxes** (stamps, signatures, handwriting) with page + bbox.
 - The renderer receives the record and knobs, never questions or answers.
 - `degrade.py` applies scan damage to PNGs (Augraphy + Pillow/OpenCV): noise, blur, JPEG artefacts, rotation, low contrast. Overlays (stamps, handwriting) are drawn **before** degradation so they are degraded too.
 
@@ -174,3 +174,5 @@ Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
 - 2026-11-30: domain = synthetic lab reports (fits Innodata's document-intelligence and Synodex businesses; privacy-safe).
 - 2026-11-30: provider = DeepInfra only (developer's available key).
 - 2026-11-30: validator, scoring, taxonomy, stats are hand-written by the developer (learning goal); everything else may be generated.
+- 2026-11-30: range jitter is relative to range width, not to the bound's value (±10% of 135 inverted Sodium's 135–145 range).
+- 2026-11-30: dates display as `14 Mar 2025` (`labbench/display.py`, shared by oracle and renderer so neither imports the other).
