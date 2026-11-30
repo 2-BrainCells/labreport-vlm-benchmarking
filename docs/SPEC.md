@@ -1,0 +1,176 @@
+# Specification — labreport-vlm-bench
+
+## 1. Problem and application
+
+**Visual task:** reading synthetic medical lab reports (scanned-looking pages with tables of test results) accurately enough to support insurance underwriting decisions.
+
+**Why errors matter:** underwriting and claims teams extract lab values from medical records to price policies and decide coverage. Typical model failures here are not "can't read text" but **layout failures**: reading the value from the wrong row, the wrong date column, missing a flag, ignoring a unit, or dropping rows that continue onto the next page. Each of these silently produces a wrong but plausible answer.
+
+**Why synthetic:** real medical records can't be shared; synthetic records give unlimited, contamination-free tasks with exactly known answers and controllable visual difficulty.
+
+**Research question:** *Where does VLM performance on document-layout reasoning break down, and is the bottleneck perception (reading the page) or reasoning (using what was read)?*
+
+## 2. Pipeline overview
+
+```
+config/knobs.yaml + seed
+        │
+        ▼
+generate/record.py ──► PatientRecord (hidden)
+        │                     │
+        ▼                     ▼
+generate/questions.py    render/render.py ──► PDF + PNG + RenderManifest
+ (answer oracle,              │
+  record only)                ▼
+        │               render/degrade.py ──► degraded PNG
+        │                     │
+        └──────► validate/pdf_check.py ◄──┘   (reads PDF + manifest + expected answer;
+                       │                       never the record)
+                       ▼
+                  package.py ──► data/tasks/public/*.json   (shown to models)
+                                 data/tasks/private/*.json  (never shown)
+                       │
+                       ▼
+eval/run.py (4 input conditions × models, cached) ──► data/runs/*.jsonl
+                       │
+                       ▼
+score/ (normalise, score, taxonomy) ──► scored rows
+                       │
+                       ▼
+analysis/ ──► data/reports/ (tables, curves, significance tests)
+```
+
+## 3. Record generator (`generate/record.py`)
+
+Input: `seed`, knob settings. Output: `PatientRecord` (see `schemas.py`).
+
+- Synthetic patient: name (Faker), sex, date of birth, patient ID, ordering physician, lab name + address.
+- Each **lab** (one per record) has its own reference ranges: catalogue range jittered by ±0–10%, rounded to the test's decimals. This is why level-3 questions say "this lab's range".
+- `n_dates` collection dates (cumulative report, one column per date), 1–5, spread over ≤18 months, report date = latest collection date + 1–5 days.
+- 12–30 tests drawn from panels in `generate/catalog.yaml`. Values sampled per test distribution; ~20–35% of values pushed outside the range so flags occur.
+- Flags: `H` if value > ref_high, `L` if value < ref_low, else empty. Computed, never sampled.
+- Handwritten corrections (knob): for k results, the printed value is struck through and a corrected value handwritten beside it. **The corrected value is the true value.** The record stores both (`printed_value`, `value`).
+
+## 4. Questions and answer oracle (`generate/questions.py`)
+
+The oracle computes every answer from the `PatientRecord` only. Each question has a `qtype`, a `level`, natural-language `text`, an `output_schema` (JSON Schema shown to the model), the expected `answer`, and `referents` (test names / dates the question refers to — used by the validator to locate evidence).
+
+| Level | qtype | Example text | Answer type |
+|---|---|---|---|
+| 1 Read | `value_lookup` | "What is the LDL cholesterol result collected on 14 Mar 2025?" | `{"value": number, "unit": str}` |
+| 1 Read | `patient_field` | "What is the patient's date of birth?" | `{"value": str}` |
+| 2 Layout | `flag_lookup` | "What flag is shown for Potassium on 02 Jan 2025?" | `{"flag": "H"\|"L"\|"none"}` |
+| 2 Layout | `flagged_set` | "Which tests are flagged H on 14 Mar 2025?" | `{"tests": [str]}` (set) |
+| 3 Cross-ref | `above_range` | "Is the most recent Fasting glucose above this lab's reference range?" | `{"answer": "yes"\|"no", "value": number}` |
+| 3 Cross-ref | `trend` | "Did HbA1c increase or decrease between 02 Jan 2025 and 14 Mar 2025?" | `{"direction": "increase"\|"decrease"\|"no change"}` |
+| 4 Decide | `abnormal_all` | "List every abnormal result in this report." | `{"results": [{"test", "date", "value", "flag"}]}` (set) |
+
+Rules:
+- Use the **display names** exactly as rendered (the model must be able to copy them).
+- `above_range` must be answerable when flags are hidden (`show_flags: false`): it tests comparing value to range, not reading a flag.
+- Avoid ambiguous questions: no question whose referent appears twice; no `trend` with equal values unless answer is "no change".
+- Levels are balanced in the final set.
+
+## 5. Renderer (`render/render.py`, `render/degrade.py`)
+
+- Jinja2 HTML templates in `render/templates/` → PDF via Playwright (Chromium) → PNG via pypdfium2 at the `dpi` knob.
+- Every table cell gets a stable `data-cell="<test_id>|<date>|<field>"` attribute; the renderer records each cell's page and bounding box (from the PDF via Playwright layout, or from pdfplumber after printing) into a **RenderManifest**. The manifest also lists **overlay boxes** (stamps, signatures, handwriting) with page + bbox.
+- The renderer receives the record and knobs, never questions or answers.
+- `degrade.py` applies scan damage to PNGs (Augraphy + Pillow/OpenCV): noise, blur, JPEG artefacts, rotation, low contrast. Overlays (stamps, handwriting) are drawn **before** degradation so they are degraded too.
+
+### Visual knobs (`config/knobs.yaml`)
+
+| Knob | Values | What it stresses |
+|---|---|---|
+| `table_style` | ruled, borderless, zebra | Row/column alignment |
+| `merged_headers` | false, true | Header parsing |
+| `n_dates` | 1, 3, 5 | Column selection |
+| `pages` | 1, 2, 3 | Cross-page continuation |
+| `show_flags` | true, false | Range comparison vs flag reading |
+| `stamp` | none, near_table, over_table | Occlusion (evidence never fully covered — validator enforces) |
+| `corrections` | 0, 1, 3 | Strikethrough + handwritten values |
+| `noise` | clean, light, heavy | Scan quality |
+| `rotation_deg` | 0, 1.5, 4 | Skew |
+| `dpi` | 200, 150, 100 | Resolution |
+
+Two dataset designs:
+- **Main set:** presets `easy` / `medium` / `hard` combining knobs.
+- **Sweep set:** one knob varied at a time from a fixed `medium` baseline, same records, so effects are attributable to that single knob (this is the improvement over ComplexityWorld §5.3, which changed several factors at once).
+
+## 6. Independent validator (`validate/pdf_check.py`) — HUMAN-OWNED
+
+Inputs: rendered PDF, degraded PNG(s), RenderManifest, private task (expected answer + referents). **Never the record.**
+
+Checks, per task:
+1. **Re-derive the answer from the document.** Using pdfplumber words + positions, find the row whose label matches each referent test and the column whose header matches each referent date; read the cell text. Compare with the oracle's expected answer. Mismatch → `drop` (bug in generator or renderer).
+2. **Occlusion.** No overlay box may cover more than `max_overlap` (default 0.15) of any evidence cell. Otherwise → `drop`.
+3. **Legibility.** OCR (Tesseract) the evidence region on the degraded PNG; if confidence < threshold → `flag` for human review (OCR failing ≠ unreadable for humans).
+4. Output a `ValidationResult` with status `keep` / `drop` / `flag` and reasons.
+
+Plus, dataset-level:
+- **Human spot-check:** ~50 tasks sampled across levels and knobs, answered by a person from the image only; report agreement rate with oracle answers.
+- **No-input baseline:** models given only the question score ≈ chance; proves the image is required.
+
+## 7. Packaging (`package.py`)
+
+- `data/tasks/public/<task_id>.json`: `PublicTask` — task_id, image paths, question text, output_schema, instructions. Nothing else.
+- `data/tasks/private/<task_id>.json`: `PrivateTask` — expected answer, qtype, level, referents, knobs, record_id, seed, validation result, evidence cell ids.
+- `data/tasks/manifest.csv`: one row per task for analysis joins.
+
+## 8. Evaluation (`eval/`)
+
+Provider: **DeepInfra** (OpenAI-compatible endpoint `https://api.deepinfra.com/v1/openai`). Models are listed in `config/models.yaml`; check availability with `scripts/list_vision_models.py`. Aim for a panel of 3–4: at least one strong proprietary model available via DeepInfra, one strong open VLM, one small/cheap open VLM.
+
+Input conditions (`eval/conditions.py`):
+
+| Condition | Model receives | Diagnoses |
+|---|---|---|
+| `image` | page image(s) + question + schema | End-to-end |
+| `ocr_text` | Tesseract text of the page(s), no image | Reading text without layout |
+| `json_record` | answer-free JSON of what is printed on the page | Reasoning with perfect perception |
+| `none` | question + schema only | Guessing / prior knowledge |
+
+`json_record` must contain only information visible on the page (display names, printed values, corrected values as shown, ranges, flags only if `show_flags`), never internal IDs or answers.
+
+Run settings: temperature 0, fixed prompt template (saved with results), max 2 retries with backoff, response cached on disk by hash of (model, condition, prompt, image bytes). Output: `data/runs/<run_id>.jsonl` with raw text, parsed JSON (or parse error), latency, token usage, cost estimate.
+
+## 9. Scoring (`score/`) — HUMAN-OWNED
+
+- `normalise.py`: numbers (`"162"`, `"162.0"`, `"162 mg/dL"` → 162.0), units (case/spacing/µ variants), dates (many formats → ISO), test names (case, whitespace, common abbreviations from catalogue aliases), flags (`"High"`, `"H"`, `"↑"` → `H`).
+- `score.py`: per answer type — exact match after normalisation (numbers within the test's display precision); sets → exact-set correctness plus precision/recall/F1; format failures scored as incorrect with `parse_error`.
+- `taxonomy.py`: for each wrong answer, compare against **every cell in the record** to assign one error type:
+
+| Error type | Rule (first match wins) |
+|---|---|
+| `format_error` | response doesn't parse / violates schema |
+| `row_misalignment` | value equals a cell in an adjacent row, same column |
+| `date_confusion` | value equals the same test on a different date |
+| `correction_missed` | value equals the struck-through printed value |
+| `unit_error` | number correct, unit wrong or converted |
+| `flag_error` | value right, flag wrong |
+| `range_error` | (level 3) value read right, comparison with range wrong |
+| `omission` | (sets) missing expected items, no wrong items |
+| `commission` | (sets) contains items not expected |
+| `hallucination` | value matches no cell anywhere in the record |
+| `other` | none of the above |
+
+## 10. Analysis (`analysis/`) — `stats.py` is HUMAN-OWNED
+
+Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
+1. Accuracy by model × level (with bootstrap 95% CIs, resampling **records** as clusters).
+2. Accuracy by model × condition (image vs ocr_text vs json_record vs none): the perception-vs-reasoning gap.
+3. Sweep curves: accuracy vs each knob value, per model.
+4. Error-type distribution per model and per knob.
+5. Paired comparisons (same task, two knob values or two conditions): exact McNemar with Holm correction.
+6. Consistency: share of records answered correctly under all sweep variants (all-k success).
+7. A gallery of the most instructive failures (image crop + question + model answer + error type).
+
+## 11. Target size and budget
+
+~400 tasks in the main set (4 levels × ~5 knob presets × ~20 records) plus a sweep set of ~200. 4 conditions × 3–4 models. Estimate cost with `eval/run.py --dry-run` before any full run; keep under `max_usd_per_run`.
+
+## 12. Decision log
+
+- 2026-11-30: domain = synthetic lab reports (fits Innodata's document-intelligence and Synodex businesses; privacy-safe).
+- 2026-11-30: provider = DeepInfra only (developer's available key).
+- 2026-11-30: validator, scoring, taxonomy, stats are hand-written by the developer (learning goal); everything else may be generated.

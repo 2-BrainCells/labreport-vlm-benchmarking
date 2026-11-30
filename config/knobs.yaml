@@ -1,0 +1,58 @@
+# Visual difficulty knobs. See docs/SPEC.md §5.
+# Every task records the exact knob values it was rendered with.
+
+knobs:
+  table_style: [ruled, borderless, zebra]
+  merged_headers: [false, true]
+  n_dates: [1, 3, 5]
+  pages: [1, 2, 3]
+  show_flags: [true, false]
+  stamp: [none, near_table, over_table]
+  corrections: [0, 1, 3]
+  noise: [clean, light, heavy]
+  rotation_deg: [0, 1.5, 4]
+  dpi: [200, 150, 100]
+
+presets:
+  easy:
+    table_style: ruled
+    merged_headers: false
+    n_dates: 1
+    pages: 1
+    show_flags: true
+    stamp: none
+    corrections: 0
+    noise: clean
+    rotation_deg: 0
+    dpi: 200
+  medium:
+    table_style: borderless
+    merged_headers: false
+    n_dates: 3
+    pages: 1
+    show_flags: true
+    stamp: near_table
+    corrections: 1
+    noise: light
+    rotation_deg: 1.5
+    dpi: 150
+  hard:
+    table_style: borderless
+    merged_headers: true
+    n_dates: 5
+    pages: 2
+    show_flags: false
+    stamp: over_table
+    corrections: 3
+    noise: heavy
+    rotation_deg: 4
+    dpi: 100
+
+# Sweep set: vary ONE knob at a time from this baseline, same records.
+sweep:
+  baseline: medium
+  vary: [table_style, n_dates, pages, show_flags, stamp, corrections, noise, rotation_deg, dpi]
+
+validation:
+  max_overlap: 0.15        # max fraction of an evidence cell an overlay may cover
+  ocr_min_confidence: 60   # below this, flag for human review

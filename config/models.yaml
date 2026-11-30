@@ -1,0 +1,37 @@
+# Model panel for evaluation (DeepInfra, OpenAI-compatible API).
+# Availability and prices change: run `uv run python scripts/list_vision_models.py`
+# and confirm each id below before a full run.
+#
+# Candidates seen in DeepInfra's catalogue on 2026-11-30 (verify before use):
+#   strong proprietary:  google/gemini-3.1-pro, anthropic/claude-opus-4-7
+#   strong open:         Qwen/Qwen3-VL-30B-A3B-Instruct
+#   cheap open:          google/gemma-4-26B-A4B-it
+#   OCR specialist:      deepseek-ai/DeepSeek-OCR (optional, for a text-extraction baseline)
+
+provider:
+  base_url: https://api.deepinfra.com/v1/openai
+  api_key_env: DEEPINFRA_TOKEN
+
+models:
+  - id: Qwen/Qwen3-VL-30B-A3B-Instruct
+    label: qwen3-vl-30b
+    role: strong_open
+  - id: google/gemma-4-26B-A4B-it
+    label: gemma4-26b
+    role: cheap_open
+  # Uncomment after confirming availability and budget:
+  # - id: google/gemini-3.1-pro
+  #   label: gemini-3.1-pro
+  #   role: strong_proprietary
+  # - id: anthropic/claude-opus-4-7
+  #   label: claude-opus-4.7
+  #   role: strong_proprietary
+
+generation:
+  temperature: 0
+  max_tokens: 1024
+  max_retries: 2
+  timeout_s: 120
+
+budget:
+  max_usd_per_run: 15.0

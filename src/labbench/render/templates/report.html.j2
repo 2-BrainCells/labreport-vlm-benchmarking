@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{{ lab.name }} — Laboratory report</title>
+<style>
+  @page { size: A4; margin: 18mm 14mm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #111; }
+  .lab { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 6px; }
+  .lab h1 { font-size: 15pt; margin: 0; }
+  .patient { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; margin: 10px 0 14px; }
+  table.results { width: 100%; border-collapse: collapse; }
+  table.results th, table.results td { padding: 4px 6px; text-align: left; }
+  table.results.ruled th, table.results.ruled td { border: 1px solid #555; }
+  table.results.zebra tbody tr:nth-child(even) { background: #eee; }
+  table.results.borderless th { border-bottom: 1px solid #555; }
+  .flag { font-weight: bold; }
+  .struck { text-decoration: line-through; color: #555; }
+  .handwritten { font-family: "Comic Neue", "Segoe Print", cursive; color: #1a3d8f; margin-left: 4px; }
+</style>
+</head>
+<body>
+  <div class="lab">
+    <div><h1>{{ lab.name }}</h1><div>{{ lab.address }}</div></div>
+    <div>Report date: {{ report_date }}</div>
+  </div>
+
+  <div class="patient">
+    <div>Patient: <span data-cell="patient|name">{{ patient.name }}</span></div>
+    <div>Patient ID: <span data-cell="patient|id">{{ patient.patient_id }}</span></div>
+    <div>Date of birth: <span data-cell="patient|dob">{{ patient.dob }}</span></div>
+    <div>Sex: <span data-cell="patient|sex">{{ patient.sex }}</span></div>
+    <div>Ordering physician: <span data-cell="patient|physician">{{ patient.physician }}</span></div>
+  </div>
+
+  {# Minimal starter layout: one value column per collection date.
+     Claude Code extends this for merged headers, multi-page continuation, overlays. #}
+  <table class="results {{ knobs.table_style }}">
+    <thead>
+      <tr>
+        <th>Test</th>
+        {% for d in collection_dates %}<th data-cell="header|{{ d }}">{{ d }}</th>{% endfor %}
+        <th>Unit</th>
+        <th>Reference range</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td data-cell="{{ row.test_id }}||name">{{ row.display_name }}</td>
+        {% for cell in row.cells %}
+        <td data-cell="{{ row.test_id }}|{{ cell.date }}|value">
+          {% if cell.printed_value is not none %}<span class="struck">{{ cell.printed_text }}</span><span class="handwritten">{{ cell.value_text }}</span>
+          {% else %}{{ cell.value_text }}{% endif %}
+          {% if knobs.show_flags and cell.flag %}<span class="flag" data-cell="{{ row.test_id }}|{{ cell.date }}|flag">{{ cell.flag }}</span>{% endif %}
+        </td>
+        {% endfor %}
+        <td data-cell="{{ row.test_id }}||unit">{{ row.unit }}</td>
+        <td data-cell="{{ row.test_id }}||range">{{ row.range_text }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
