@@ -16,7 +16,7 @@ The developer is building toward Research Engineer roles and is **writing some m
 
 | File | What it is |
 |---|---|
-| `src/labbench/validate/pdf_check.py` | Independent validator |
+| `src/labbench/validate/pdf_check.py` | Independent validator. **Implemented by Claude Code under override (2026-12-02); developer reviews.** Still treat as human-owned: change only on request. |
 | `src/labbench/score/normalise.py` | Answer normalisation |
 | `src/labbench/score/score.py` | Scoring per answer type |
 | `src/labbench/score/taxonomy.py` | Automatic error-type labelling |

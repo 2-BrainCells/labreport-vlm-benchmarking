@@ -97,7 +97,7 @@ Two dataset designs:
 - **Main set:** presets `easy` / `medium` / `hard` combining knobs.
 - **Sweep set:** one knob varied at a time from a fixed `medium` baseline, same records, so effects are attributable to that single knob (this is the improvement over ComplexityWorld §5.3, which changed several factors at once).
 
-## 6. Independent validator (`validate/pdf_check.py`) — HUMAN-OWNED
+## 6. Independent validator (`validate/pdf_check.py`) — human-owned, implemented by Claude Code under override (2026-12-02)
 
 Inputs: rendered PDF, degraded PNG(s), RenderManifest, private task (expected answer + referents). **Never the record.**
 
@@ -174,5 +174,8 @@ Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
 - 2026-11-30: domain = synthetic lab reports (fits Innodata's document-intelligence and Synodex businesses; privacy-safe).
 - 2026-11-30: provider = DeepInfra only (developer's available key).
 - 2026-11-30: validator, scoring, taxonomy, stats are hand-written by the developer (learning goal); everything else may be generated.
+- 2026-12-02: the developer overrode this for `validate/pdf_check.py`: Claude Code implemented it, the developer reviews. Scoring, taxonomy and stats remain hand-written.
+- 2026-12-02: the validator reads tables by geometry only: rows = text lines merged when < 15 pt apart (wrapped cells), header = row with the words "Test" and "Unit", columns by horizontal position, struck-through values detected by their strike line (not by font). Ambiguity → `None` → drop. Checked on 2,160 tasks over 360 records across all table styles, 1/3/5 dates, corrections and hidden flags: all re-derived.
+- 2026-12-02: the legibility check OCRs only answer-bearing cells (value, flag, struck value, patient field), not row-level name/unit cells. Tesseract's English model misreads unit symbols on clean pages ('10³/µL' → '103/uL' at confidence ~55, 'mL/min/1.73m²' at 34), which flagged 3/20 clean slice tasks. After the change: 720 clean-page tasks, min confidence 70, none flagged. Fallback if this proves too narrow: compare OCR text with the expected text, mapping look-alike characters.
 - 2026-11-30: range jitter is relative to range width, not to the bound's value (±10% of 135 inverted Sodium's 135–145 range).
 - 2026-11-30: dates display as `14 Mar 2025` (`labbench/display.py`, shared by oracle and renderer so neither imports the other).

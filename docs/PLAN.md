@@ -20,7 +20,7 @@ Tick items as they are done. Don't start a phase until the previous one runs end
 - [ ] [BOTH] Look at every wrong answer by hand; write notes in `docs/NOTES.md`
 
 ## Phase 2 — Validator and knobs
-- [ ] [HUMAN] `validate/pdf_check.py`: re-derive answer from PDF, occlusion check, legibility flag
+- [x] [HUMAN→CLAUDE, override 2026-12-02] `validate/pdf_check.py`: re-derive answer from PDF, occlusion check, legibility flag — awaiting developer review; OCR check verified on clean pages only (scan damage arrives with degrade.py)
 - [ ] [CLAUDE] Templates: `borderless`, `zebra`, `merged_headers`; multi-date columns; multi-page continuation
 - [ ] [CLAUDE] `render/degrade.py`: noise, blur, rotation, dpi; stamps and signatures as overlays recorded in the manifest
 - [ ] [CLAUDE] Handwritten corrections (strikethrough + handwritten-style font)
