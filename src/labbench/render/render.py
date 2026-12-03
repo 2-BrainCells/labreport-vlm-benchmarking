@@ -113,10 +113,11 @@ def check_supported(knobs: Knobs) -> None:
         unsupported.append(f"pages={knobs.pages}")
     if knobs.stamp != "none":
         unsupported.append(f"stamp={knobs.stamp}")
-    if knobs.noise != "clean":
-        unsupported.append(f"noise={knobs.noise}")
     if knobs.rotation_deg != 0:
-        unsupported.append(f"rotation_deg={knobs.rotation_deg}")
+        # degrade.py can rotate, but the validator's legibility check can't map cell boxes
+        # onto a rotated page yet (validate/pdf_check.py, human-owned), so a rotated set
+        # couldn't be validated.
+        unsupported.append(f"rotation_deg={knobs.rotation_deg} (validator can't check it yet)")
     if unsupported:
         raise NotImplementedError(f"renderer does not support {unsupported} yet (Phase 2)")
 
