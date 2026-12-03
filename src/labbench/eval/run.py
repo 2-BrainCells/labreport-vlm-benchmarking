@@ -30,10 +30,11 @@ from labbench.config import DATA_DIR, load_models_config
 from labbench.eval import conditions
 from labbench.schemas import Condition, ModelResponse, PublicTask
 
-# Cost-estimate heuristics (no API call needed). Image tokens assume 28x28-pixel patches
-# (Qwen-VL style), which over-counts for models that downscale pages; output assumes a
-# short JSON answer, which under-counts for "thinking" models. Real costs are printed
-# after the run from the provider's token counts.
+# Cost-estimate heuristics (no API call needed). Image tokens come from the model's
+# measured `image_tokens` in config/models.yaml when present (fixed + per_mpx * megapixels);
+# otherwise they assume 28x28-pixel patches, which over-counts for models that downscale
+# pages. Output assumes a short JSON answer, which under-counts for "thinking" models.
+# Real costs are printed after the run from the provider's token counts.
 PIXELS_PER_IMAGE_TOKEN = 28 * 28
 CHARS_PER_TEXT_TOKEN = 4
 EST_OUTPUT_TOKENS = 80
@@ -90,6 +91,14 @@ def select_models(cfg: dict[str, Any], spec: str) -> list[dict[str, Any]]:
     return models
 
 
+def image_tokens(model: dict[str, Any], pixels: int) -> int:
+    """Input tokens for one image: the model's measured fit if configured, else patches."""
+    fit = model.get("image_tokens")
+    if fit:
+        return math.ceil(fit.get("fixed", 0) + fit.get("per_mpx", 0) * pixels / 1e6)
+    return math.ceil(pixels / PIXELS_PER_IMAGE_TOKEN)
+
+
 def estimate(
     tasks: list[PublicTask], model: dict[str, Any], condition: Condition, data_dir: Path
 ) -> Estimate:
@@ -101,7 +110,7 @@ def estimate(
         if condition == "image":
             for p in t.images:
                 with Image.open(data_dir / p) as im:
-                    tokens_in += math.ceil(im.width * im.height / PIXELS_PER_IMAGE_TOKEN)
+                    tokens_in += image_tokens(model, im.width * im.height)
     tokens_out = EST_OUTPUT_TOKENS * len(tasks)
     usd = (tokens_in * model["price_in_per_m"] + tokens_out * model["price_out_per_m"]) / 1e6
     return Estimate(len(tasks), tokens_in, tokens_out, usd)

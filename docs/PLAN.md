@@ -24,11 +24,15 @@ Tick items as they are done. Don't start a phase until the previous one runs end
 - [x] [HUMAN→CLAUDE, override 2026-12-02] `validate/pdf_check.py`: re-derive answer from PDF, occlusion check, legibility flag — awaiting developer review; OCR check verified on clean pages only (scan damage arrives with degrade.py)
 - [ ] [CLAUDE] Templates: `borderless`, `zebra`, `merged_headers`; multi-date columns; multi-page continuation
 - [ ] [CLAUDE] `render/degrade.py`: noise, blur, rotation, dpi; stamps and signatures as overlays recorded in the manifest
+  - [x] noise levels (blur, fade, lighting, noise, speckle, JPEG) — 2026-12-03
+  - [ ] rotation in sets: implemented in degrade.py, blocked until the validator handles rotated pages
+  - [ ] stamps and signatures
 - [ ] [CLAUDE] Handwritten corrections (strikethrough + handwritten-style font)
 - [x] [CLAUDE] Wire validator into `package.py` (keep / drop / flag); sweep design + `--set` folders (2026-12-03)
 - [ ] [HUMAN] Human spot-check of ~50 tasks → `validate/human_review.csv` + agreement rate
 
 ## Phase 3 — Full question set, conditions and models
+- [x] [CLAUDE] Targeted questions (`focus`: correction, neighbour_flag) — 2026-12-03
 - [ ] [CLAUDE] Remaining qtypes: `patient_field`, `flagged_set`, `above_range`, `trend`, `abnormal_all`
 - [ ] [CLAUDE] Conditions `ocr_text`, `json_record`, `none`
 - [ ] [CLAUDE] Main set (~400 tasks) and sweep set (~200 tasks); `--dry-run` cost estimate

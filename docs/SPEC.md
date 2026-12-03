@@ -70,13 +70,17 @@ Rules:
 - `above_range` must be answerable when flags are hidden (`show_flags: false`): it tests comparing value to range, not reading a flag.
 - Avoid ambiguous questions: no question whose referent appears twice; no `trend` with equal values unless answer is "no change".
 - Levels are balanced in the final set.
+- **Targeted questions** (`make_questions(..., n_targeted=N)`, `package.py --targeted N`): after the random questions, up to N per record per failure mode seen in the first runs, recorded as `focus` on the question and private task (`random` otherwise):
+  - `correction`: `value_lookup` on a hand-corrected value; the answer is the handwritten correction, not the struck-through print.
+  - `neighbour_flag`: `flag_lookup` on a result next to a cell with a different flag (same row adjacent date, or same date adjacent row); half aim at flagged cells, half at unflagged ones.
+  Random questions are drawn first, so adding targeted ones never changes them.
 
 ## 5. Renderer (`render/render.py`, `render/degrade.py`)
 
 - Jinja2 HTML templates in `render/templates/` → PDF via Playwright (Chromium) → PNG via pypdfium2 at the `dpi` knob.
 - Every table cell gets a stable `data-cell="<test_id>|<date>|<field>"` id (field ∈ name, value, printed, unit, range, flag; `printed` = struck-through original; row-level fields leave `<date>` empty; also `patient|<field>` and `header|<date>`). Boxes are measured from the PDF itself: a second print wraps each cell in an invisible link, Chromium writes the link rectangles into that PDF, pdfplumber reads them back and checks each box contains the expected text. The published PDF is the link-free print (same layout, verified by test), so internal ids never leak. Results go into a **RenderManifest**. The manifest also lists **overlay boxes** (stamps, signatures, handwriting) with page + bbox.
 - The renderer receives the record and knobs, never questions or answers.
-- `degrade.py` applies scan damage to PNGs (Augraphy + Pillow/OpenCV): noise, blur, JPEG artefacts, rotation, low contrast. Overlays (stamps, handwriting) are drawn **before** degradation so they are degraded too.
+- `degrade.py` applies scan damage to PNGs with Pillow + NumPy, deterministic per seed: rotation, then blur, faded ink, uneven lighting, grey sensor noise, speckle, JPEG round trip. `light` = blur 0.6 px, fade 10%, shade 5%, noise σ 6, JPEG q60; `heavy` = blur 1.2 px, fade 30%, shade 15%, noise σ 18, speckle 0.3%, JPEG q25 (blur scaled with dpi). Rotation is implemented but `check_supported` rejects it until the validator's legibility check maps boxes onto rotated pages. Overlays (stamps, handwriting) are drawn **before** degradation so they are degraded too.
 
 ### Visual knobs (`config/knobs.yaml`)
 
@@ -184,3 +188,6 @@ Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
 - 2026-11-30: dates display as `14 Mar 2025` (`labbench/display.py`, shared by oracle and renderer so neither imports the other).
 - 2026-12-03: empty replies are provider glitches, not answers: gemini-3.1-pro returned 4/20 empty replies (0 output tokens) on `slice_v1`, all answered on retry. Scoring them as wrong would penalise the model for an infrastructure fault, so they are retried and not cached. Gemini's reported cost matched DeepInfra's `estimated_cost` exactly (no hidden reasoning tokens billed).
 - 2026-12-03: first sweep set `layout_v1` uses baseline preset `medium_clean` (= `medium` without stamp, noise, rotation, which the renderer can't produce yet) and varies table_style, n_dates, corrections, dpi: 12 records × 9 variants × 2 qtypes = 216 tasks, all kept by the validator (min OCR confidence 91 even at 100 dpi). Known limits: only 12 independent question draws (flag answers 80 none / 21 H / 7 L), and no question targets a corrected value, so `corrections` is barely exercised until a correction-aware qtype exists.
+- 2026-12-03: scan damage uses Pillow + NumPy instead of Augraphy (still a dependency): Augraphy randomises internally and is hard to pin to one seed, and rebuilds must be byte-identical.
+- 2026-12-03: targeted questions (`focus`) added after layout_v1 showed the models near ceiling on random questions; failures clustered on corrected values and on cells next to a differently-flagged cell.
+- 2026-12-03: the cost estimate uses per-model image-token fits measured on layout_v1 (`image_tokens` in models.yaml): gemini-3.1-pro 1084 and gemma4-26b 279 tokens per image regardless of resolution, qwen3-vl-235b 977 per megapixel. The 28×28-patch rule over-estimated Gemini's input 4×.

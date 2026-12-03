@@ -102,6 +102,11 @@ def test_estimate_counts_image_tokens(dataset: Path):
     tasks = load_tasks(dataset / "tasks" / "public")
     e = estimate(tasks, MODEL, "image", dataset)
     assert e.calls == 4 and e.input_tokens > 4 * 4000  # a 200-dpi A4 page is ~4.9k patch tokens
+    fixed = estimate(tasks, {**MODEL, "image_tokens": {"fixed": 1000}}, "image", dataset)
+    per_mpx = estimate(tasks, {**MODEL, "image_tokens": {"per_mpx": 1000}}, "image", dataset)
+    text_only = e.input_tokens - 4 * 4930  # 1653x2339 px page = 4932 patch tokens
+    assert abs(fixed.input_tokens - (text_only + 4 * 1000)) < 10
+    assert abs(per_mpx.input_tokens - (text_only + 4 * 3867)) < 10  # 3.866 Mpx per page
 
 
 def test_empty_reply_rows_are_retried_on_resume(tmp_path: Path):
@@ -120,7 +125,7 @@ def test_sweep_varies_one_knob_at_a_time(tmp_path: Path):
         preset_name="medium_clean",
         data_dir=tmp_path,
         design="sweep",
-        vary=["table_style", "dpi", "noise"],  # noise isn't renderable yet: skipped
+        vary=["table_style", "dpi", "rotation_deg"],  # rotation not supported yet: skipped
         set_name="s",
     )
     base = next(t for t in tasks if t.sweep_knob is None).knobs
