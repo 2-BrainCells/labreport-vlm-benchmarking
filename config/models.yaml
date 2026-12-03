@@ -45,4 +45,4 @@ generation:
   timeout_s: 120
 
 budget:
-  max_usd_per_run: 15.0
+  max_usd_per_run: 2.0
