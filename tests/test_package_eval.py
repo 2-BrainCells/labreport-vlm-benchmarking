@@ -125,7 +125,7 @@ def test_sweep_varies_one_knob_at_a_time(tmp_path: Path):
         preset_name="medium_clean",
         data_dir=tmp_path,
         design="sweep",
-        vary=["table_style", "dpi", "rotation_deg"],  # rotation not supported yet: skipped
+        vary=["table_style", "dpi", "pages"],  # multi-page not supported yet: skipped
         set_name="s",
     )
     base = next(t for t in tasks if t.sweep_knob is None).knobs

@@ -32,8 +32,12 @@ Anything ambiguous (no match, two matches, two unstruck numbers) returns None ->
 Legibility (`min_ocr_confidence`) is measured only on answer-bearing cells, not on names
 and units: Tesseract misreads unit symbols (³, µ, ²) even on clean pages. See ocr_cell_ids.
 
-Not yet handled: rotated pages in the OCR check (raises NotImplementedError), qtypes other
-than value_lookup / flag_lookup (validate_task flags them for human review).
+Rotated pages: the OCR check turns each degraded page back by the angle recorded in
+`manifest.page_rotation_deg` before cropping (changed by Claude Code at the developer's
+request, 2026-12-03). Re-derivation reads the unrotated PDF and is unaffected.
+
+Not yet handled: qtypes other than value_lookup / flag_lookup (validate_task flags them for
+human review).
 """
 
 from __future__ import annotations
@@ -339,17 +343,27 @@ def min_ocr_confidence(manifest: RenderManifest, task: PrivateTask) -> float | N
     ]
     if not boxes:
         return None
-    if manifest.knobs.rotation_deg:
-        raise NotImplementedError("OCR crops on rotated pages need the rotation applied to boxes")
+    if manifest.knobs.rotation_deg and not manifest.page_rotation_deg:
+        raise ValueError("rotated pages but the manifest doesn't record page_rotation_deg")
 
     scale = manifest.knobs.dpi / 72
     pages: dict[int, Image.Image] = {}
     worst = 100.0
     for box in boxes:
         if box.page not in pages:
-            pages[box.page] = Image.open(DATA_DIR / manifest.png_paths[box.page]).convert("L")
+            pages[box.page] = _upright_page(manifest, box.page)
         worst = min(worst, _ocr_confidence(_crop(pages[box.page], box, scale)))
     return worst
+
+
+def _upright_page(manifest: RenderManifest, page: int) -> Image.Image:
+    """Degraded page in greyscale, rotated back by the angle the manifest records so the
+    (unrotated) cell boxes line up again. Corners rotated off the page come back white."""
+    img = Image.open(DATA_DIR / manifest.png_paths[page]).convert("L")
+    angle = manifest.page_rotation_deg[page] if manifest.page_rotation_deg else 0.0
+    if angle:
+        img = img.rotate(-angle, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=255)
+    return img
 
 
 def ocr_cell_ids(task: PrivateTask) -> list[str]:

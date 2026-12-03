@@ -25,7 +25,7 @@ Tick items as they are done. Don't start a phase until the previous one runs end
 - [ ] [CLAUDE] Templates: `borderless`, `zebra`, `merged_headers`; multi-date columns; multi-page continuation
 - [ ] [CLAUDE] `render/degrade.py`: noise, blur, rotation, dpi; stamps and signatures as overlays recorded in the manifest
   - [x] noise levels (blur, fade, lighting, noise, speckle, JPEG) — 2026-12-03
-  - [ ] rotation in sets: implemented in degrade.py, blocked until the validator handles rotated pages
+  - [x] rotation (signed angle in the manifest; validator turns pages back before OCR) — 2026-12-03
   - [ ] stamps and signatures
 - [ ] [CLAUDE] Handwritten corrections (strikethrough + handwritten-style font)
 - [x] [CLAUDE] Wire validator into `package.py` (keep / drop / flag); sweep design + `--set` folders (2026-12-03)

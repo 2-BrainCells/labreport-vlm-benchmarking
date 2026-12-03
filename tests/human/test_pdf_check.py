@@ -11,7 +11,7 @@ Design assumptions these tests make (change the tests if you decide otherwise):
 - rederive_answer() returns {"value": number, "unit": str} for value_lookup and
   {"flag": "H" | "L" | "none"} for flag_lookup, and None when the evidence can't be found.
 
-Not covered yet (Phase 2): real stamps from the renderer, multi-page, rotated pages.
+Not covered yet (Phase 2): real stamps from the renderer, multi-page.
 """
 
 from __future__ import annotations
@@ -334,3 +334,30 @@ def test_awkward_units_do_not_flag_a_clean_page(tmp_path: Path):
     for x in awkward:
         conf = call(pc.min_ocr_confidence, manifest, _value_task(record, x))
         assert conf is not None and conf >= 60, (x.display_name, conf)
+
+
+@needs_tesseract
+@pytest.mark.parametrize("seed", [5, 6])  # one page turns each way
+def test_rotated_page_is_turned_back_before_ocr(tmp_path: Path, seed: int):
+    """A 4-degree skew moves a cell up to ~25 px at 150 dpi, so cropping the rotated
+    image at the unrotated box would cut the text. Turning the page back first keeps
+    every answer cell as legible as on the straight page."""
+    knobs = Knobs(rotation_deg=4, dpi=150)
+    record = generate_record(seed, knobs)
+    with Renderer() as r:
+        manifest = r.render(record, tmp_path)
+    assert manifest.page_rotation_deg and abs(manifest.page_rotation_deg[0]) == 4
+    for x in record.results[:6]:
+        task = _value_task(record, x)
+        conf = call(pc.min_ocr_confidence, manifest, task)
+        assert conf is not None and conf >= 60, (x.display_name, conf)
+        assert call(pc.validate_task, manifest, task).status == "keep"
+
+
+def test_rotation_without_recorded_angle_is_an_error(cases):
+    """A manifest written before page_rotation_deg existed can't be un-rotated."""
+    manifest, task = _first(cases["easy"], "value_lookup")
+    knobs = manifest.knobs.model_copy(update={"rotation_deg": 4})
+    old = manifest.model_copy(update={"knobs": knobs, "page_rotation_deg": []})
+    with pytest.raises(ValueError):
+        pc.min_ocr_confidence(old, task)

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
-from labbench.render.degrade import degrade_page
+from labbench.render.degrade import degrade_page, rotation_angle
 from labbench.schemas import Knobs
 
 
@@ -50,3 +50,10 @@ def test_rotation_moves_ink(page, tmp_path):
     rotated = _pixels(degrade_page(page, Knobs(rotation_deg=4), 1, tmp_path / "r.png"))
     clean = _pixels(page)
     assert (rotated < 128).sum() > 0 and not np.array_equal(rotated < 128, clean < 128)
+
+
+def test_rotation_angle_is_signed_and_deterministic():
+    angles = {rotation_angle(Knobs(rotation_deg=4), seed) for seed in range(20)}
+    assert angles == {4.0, -4.0}
+    assert rotation_angle(Knobs(rotation_deg=4), 3) == rotation_angle(Knobs(rotation_deg=4), 3)
+    assert rotation_angle(Knobs(), 3) == 0.0

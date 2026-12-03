@@ -12,6 +12,7 @@ Order mimics a scan: skew -> optics (blur) -> faded ink -> uneven lighting -> se
 from __future__ import annotations
 
 import io
+import random
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,9 +43,18 @@ DAMAGE: dict[str, Damage] = {
 }
 
 
+def rotation_angle(knobs: Knobs, seed: int) -> float:
+    """Signed rotation applied to a page, in degrees, counter-clockwise positive (Pillow's
+    convention): knobs.rotation_deg with a direction chosen by seed. Recorded in the render
+    manifest so the validator can turn the page back before OCR."""
+    if not knobs.rotation_deg:
+        return 0.0
+    return knobs.rotation_deg * random.Random(f"rotation-{seed}").choice((1, -1))
+
+
 def degrade_page(png_path: Path, knobs: Knobs, seed: int, out_path: Path) -> Path:
-    """Apply rotation (knobs.rotation_deg, direction chosen by seed) and noise
-    (knobs.noise: clean/light/heavy) to one page image and write it to out_path as PNG."""
+    """Apply rotation (rotation_angle(knobs, seed), about the page centre, same size) and
+    noise (knobs.noise: clean/light/heavy) to one page image; write it to out_path as PNG."""
     if knobs.noise == "clean" and knobs.rotation_deg == 0:
         shutil.copyfile(png_path, out_path)
         return out_path
@@ -52,8 +62,8 @@ def degrade_page(png_path: Path, knobs: Knobs, seed: int, out_path: Path) -> Pat
     rng = np.random.default_rng(seed)
     with Image.open(png_path) as src:
         img = src.convert("RGB")
-    if knobs.rotation_deg:
-        angle = knobs.rotation_deg * (1 if rng.random() < 0.5 else -1)
+    angle = rotation_angle(knobs, seed)
+    if angle:
         img = img.rotate(
             angle, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=(255, 255, 255)
         )

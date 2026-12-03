@@ -165,6 +165,9 @@ class RenderManifest(BaseModel):
     cells: list[CellBox]
     overlays: list[Overlay]
     knobs: Knobs
+    # Signed rotation applied to each degraded page (degrees, counter-clockwise positive,
+    # about the page centre). Cell boxes are in unrotated PDF coordinates.
+    page_rotation_deg: list[float] = Field(default_factory=list)
 
 
 # ---------- validation ----------

@@ -23,7 +23,7 @@ from playwright.sync_api import Browser, Playwright, sync_playwright
 
 from labbench.config import DATA_DIR
 from labbench.display import format_date, format_range, format_value
-from labbench.render.degrade import degrade_page
+from labbench.render.degrade import degrade_page, rotation_angle
 from labbench.schemas import Box, CellBox, Knobs, PatientRecord, RenderManifest
 
 TEMPLATES = Path(__file__).resolve().parent / "templates"
@@ -72,10 +72,12 @@ class Renderer:
                 f"{record.record_id}: rendered {n_pages} pages, knobs.pages={knobs.pages}"
             )
 
-        png_paths = []
+        png_paths, rotations = [], []
         for i, raw_png in enumerate(rasterise(pdf_path, knobs.dpi, rec_dir)):
-            out = degrade_page(raw_png, knobs, record.seed * 100 + i, rec_dir / f"page{i}.png")
+            page_seed = record.seed * 100 + i
+            out = degrade_page(raw_png, knobs, page_seed, rec_dir / f"page{i}.png")
             png_paths.append(_rel(out))
+            rotations.append(rotation_angle(knobs, page_seed))
 
         manifest = RenderManifest(
             record_id=record.record_id,
@@ -85,6 +87,7 @@ class Renderer:
             cells=cells,
             overlays=[],  # stamps / signatures / handwriting boxes arrive in Phase 2
             knobs=knobs,
+            page_rotation_deg=rotations,
         )
         (rec_dir / "manifest.json").write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
         return manifest
@@ -113,11 +116,6 @@ def check_supported(knobs: Knobs) -> None:
         unsupported.append(f"pages={knobs.pages}")
     if knobs.stamp != "none":
         unsupported.append(f"stamp={knobs.stamp}")
-    if knobs.rotation_deg != 0:
-        # degrade.py can rotate, but the validator's legibility check can't map cell boxes
-        # onto a rotated page yet (validate/pdf_check.py, human-owned), so a rotated set
-        # couldn't be validated.
-        unsupported.append(f"rotation_deg={knobs.rotation_deg} (validator can't check it yet)")
     if unsupported:
         raise NotImplementedError(f"renderer does not support {unsupported} yet (Phase 2)")
 
