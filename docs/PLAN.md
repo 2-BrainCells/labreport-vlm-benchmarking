@@ -5,7 +5,7 @@ Owner tags: **[CLAUDE]** = Claude Code implements. **[HUMAN]** = developer write
 Tick items as they are done. Don't start a phase until the previous one runs end to end.
 
 ## Phase 0 — Setup
-- [ ] [HUMAN] `uv sync`, `uv run playwright install chromium`, install Tesseract — uv sync + Chromium done; Tesseract still to install (needs sudo; not needed until Phase 2)
+- [x] [HUMAN] `uv sync`, `uv run playwright install chromium`, install Tesseract (5.5.0 verified 2026-12-02)
 - [ ] [HUMAN] Copy `.env.example` → `.env`, add `DEEPINFRA_TOKEN`
 - [x] [CLAUDE] Run `scripts/list_vision_models.py`; propose a 3–4 model panel in `config/models.yaml` (one strong proprietary, one strong open, one cheap open) with prices
 - [ ] [HUMAN] Approve the model panel and the budget cap
@@ -16,6 +16,7 @@ Tick items as they are done. Don't start a phase until the previous one runs end
 - [x] [CLAUDE] `render/render.py`: one template (`ruled`), 1 page, PDF + PNG + manifest
 - [x] [CLAUDE] `package.py`: public/private split for ~20 tasks
 - [ ] [CLAUDE] `eval/conditions.py` (`image` only) + `eval/run.py` with cache, one model — code + tests done (fake client); first real run waits for the API key and panel approval
+- [x] [CLAUDE] `analysis/score_run.py`: score a run with the human scorer, print accuracy per model × condition × qtype next to a majority-answer baseline
 - [ ] [HUMAN] `score/normalise.py` + `score/score.py` for numbers and flags (make `tests/human/test_normalise.py` pass)
 - [ ] [BOTH] Look at every wrong answer by hand; write notes in `docs/NOTES.md`
 
