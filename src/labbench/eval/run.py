@@ -186,6 +186,14 @@ def run(
                     except APIError as e:
                         failed += 1
                         print(f"FAILED {t.task_id} {m['label']} {cond}: {e}", file=sys.stderr)
+                        if getattr(e, "status_code", None) == 402:
+                            # Key or account out of credit: every later call fails too.
+                            print(
+                                "stopping: the API key reached its spending limit (402); "
+                                "raise it and re-run the same command to resume",
+                                file=sys.stderr,
+                            )
+                            return written, failed, spent
                         continue
                     resp = to_response(t.task_id, m["id"], cond, out)
                     spent += resp.cost_usd or 0.0

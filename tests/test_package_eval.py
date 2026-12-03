@@ -157,3 +157,23 @@ def test_dropped_tasks_are_listed_not_written(tmp_path: Path, monkeypatch):
     dropped = (tmp_path / "tasks" / "dropped.jsonl").read_text().splitlines()
     assert len(dropped) == 2 and all("test drop" in line for line in dropped)
     assert len(list((tmp_path / "tasks" / "public").glob("*.json"))) == 2
+
+
+def test_run_stops_at_the_first_spending_limit_error(dataset: Path, tmp_path: Path):
+    from openai import APIError
+
+    class BrokeClient(FakeClient):
+        def chat(self, model, messages):
+            if self.calls >= 1:  # first call succeeds, then the key runs dry
+                self.calls += 1
+                err = APIError.__new__(APIError)  # what the SDK raises for HTTP 402
+                err.status_code = 402
+                raise err
+            return super().chat(model, messages)  # counts the call
+
+    tasks = load_tasks(dataset / "tasks" / "public")
+    client = BrokeClient()
+    written, failed, _ = run(
+        client, tasks, [MODEL], ["image"], tmp_path / "r.jsonl", budget_usd=1.0, data_dir=dataset
+    )
+    assert (written, failed, client.calls) == (1, 1, 2)  # no calls after the 402
