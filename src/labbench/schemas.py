@@ -183,6 +183,7 @@ class ModelResponse(BaseModel):
     condition: Condition
     prompt_hash: str
     raw_text: str
+    finish_reason: str | None = None  # provider's stop reason ("stop", "length", ...)
     parsed: dict[str, Any] | None = None
     parse_error: str | None = None
     latency_s: float | None = None

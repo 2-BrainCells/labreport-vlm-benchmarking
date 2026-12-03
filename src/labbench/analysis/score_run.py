@@ -41,8 +41,16 @@ class Summary:
 
 
 def load_responses(path: Path) -> list[ModelResponse]:
+    """Responses in file order, keeping only the LAST row per (task, model, condition):
+    eval.run appends a retry after an empty reply instead of rewriting the file."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    return [ModelResponse.model_validate_json(line) for line in lines if line.strip()]
+    latest: dict[tuple[str, str, str], ModelResponse] = {}
+    for line in lines:
+        if line.strip():
+            r = ModelResponse.model_validate_json(line)
+            latest.pop((r.task_id, r.model, r.condition), None)
+            latest[(r.task_id, r.model, r.condition)] = r
+    return list(latest.values())
 
 
 def load_private(task_dir: Path) -> dict[str, PrivateTask]:

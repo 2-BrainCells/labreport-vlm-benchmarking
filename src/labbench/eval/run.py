@@ -108,14 +108,19 @@ def estimate(
 
 
 def done_keys(out_path: Path) -> set[tuple[str, str, str]]:
-    """(task_id, model, condition) already answered in this run file."""
+    """(task_id, model, condition) already answered in this run file.
+
+    Rows with an empty reply don't count, so a re-run asks again; the new row is appended
+    and readers keep the last row per key (see analysis.score_run.load_responses).
+    """
     if not out_path.exists():
         return set()
     keys = set()
     for line in out_path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
-            keys.add((r["task_id"], r["model"], r["condition"]))
+            if r["raw_text"]:
+                keys.add((r["task_id"], r["model"], r["condition"]))
     return keys
 
 
@@ -130,6 +135,7 @@ def to_response(
         condition=condition,
         prompt_hash=out["hash"],
         raw_text=out["text"],
+        finish_reason=out.get("finish_reason"),
         parsed=parsed,
         parse_error=err,
         latency_s=out.get("latency_s"),
@@ -210,6 +216,9 @@ def main() -> None:
     conds: list[Condition] = args.conditions.split(",")
     tasks = load_tasks(args.tasks, args.limit)
     budget = float(cfg["budget"]["max_usd_per_run"])
+    runs_dir = DATA_DIR / "runs"
+    out_path = runs_dir / f"{args.run_id}.jsonl"
+    done = done_keys(out_path)
 
     total = 0.0
     print(
@@ -217,12 +226,16 @@ def main() -> None:
     )
     for m in models:
         for c in conds:
-            e = estimate(tasks, m, c, DATA_DIR)
+            pending = [t for t in tasks if (t.task_id, m["id"], c) not in done]
+            e = estimate(pending, m, c, DATA_DIR)
             total += e.usd
             print(
                 f"{m['label']:<18} {c:<10} {e.calls:>6} {e.input_tokens:>10} {e.output_tokens:>8} {e.usd:>8.3f}"
             )
-    print(f"estimated total ${total:.3f} (heuristic; cached calls cost $0) — budget ${budget:.2f}")
+    print(
+        f"estimated total ${total:.3f} for calls not yet in {out_path.name} "
+        f"(heuristic; cached calls cost $0) — budget ${budget:.2f}"
+    )
     if args.dry_run:
         return
     if total > budget:
@@ -230,9 +243,7 @@ def main() -> None:
 
     from labbench.eval.adapters.deepinfra import DeepInfraClient  # needs DEEPINFRA_TOKEN
 
-    runs_dir = DATA_DIR / "runs"
     runs_dir.mkdir(parents=True, exist_ok=True)
-    out_path = runs_dir / f"{args.run_id}.jsonl"
     write_meta(runs_dir / f"{args.run_id}.meta.json", models, conds, cfg)
     written, failed, spent = run(DeepInfraClient(cfg), tasks, models, conds, out_path, budget)
     print(f"wrote {written} responses to {out_path}; {failed} failed; spent ${spent:.4f}")

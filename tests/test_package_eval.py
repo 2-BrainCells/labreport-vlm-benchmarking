@@ -101,3 +101,12 @@ def test_estimate_counts_image_tokens(dataset: Path):
     tasks = load_tasks(dataset / "tasks" / "public")
     e = estimate(tasks, MODEL, "image", dataset)
     assert e.calls == 4 and e.input_tokens > 4 * 4000  # a 200-dpi A4 page is ~4.9k patch tokens
+
+
+def test_empty_reply_rows_are_retried_on_resume(tmp_path: Path):
+    out = tmp_path / "run.jsonl"
+    row = {"task_id": "t", "model": "m", "condition": "image", "raw_text": ""}
+    out.write_text(json.dumps(row) + "\n")
+    assert done_keys(out) == set()  # empty reply: ask again
+    out.write_text(out.read_text() + json.dumps({**row, "raw_text": "{}"}) + "\n")
+    assert done_keys(out) == {("t", "m", "image")}

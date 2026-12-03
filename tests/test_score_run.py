@@ -91,3 +91,15 @@ def test_unknown_task_is_an_error(exact_scorer):
 
 def test_task_decimals_unknown_test():
     assert sr.task_decimals(_task("x", "flag_lookup", {}, test="Ferritin"), {"TSH": 2}) is None
+
+
+def test_load_responses_keeps_last_row_per_key(tmp_path):
+    empty, retried, other = (
+        _resp("f1", None),
+        _resp("f1", {"flag": "H"}),
+        _resp("f2", {"flag": "L"}),
+    )
+    path = tmp_path / "run.jsonl"
+    path.write_text("".join(r.model_dump_json() + "\n" for r in (empty, other, retried)))
+    loaded = sr.load_responses(path)
+    assert [(r.task_id, r.parsed) for r in loaded] == [("f2", {"flag": "L"}), ("f1", {"flag": "H"})]

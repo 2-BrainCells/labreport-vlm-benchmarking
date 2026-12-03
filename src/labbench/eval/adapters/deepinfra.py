@@ -72,12 +72,17 @@ class DeepInfraClient:
         return (tin * pin + tout * pout) / 1_000_000
 
     def chat(self, model: str, messages: list[dict[str, Any]]) -> dict[str, Any]:
-        """Return {text, input_tokens, output_tokens, latency_s, cost_usd, cached, hash}."""
+        """Return {text, finish_reason, input_tokens, output_tokens, latency_s, cost_usd,
+        cached, hash}.
+
+        An empty reply is a provider glitch, not an answer (seen on gemini-3.1-pro: 4/20
+        empty, all fine on retry). It is retried up to max_retries times and never cached,
+        so a later run asks again instead of replaying the empty text.
+        """
         key = request_hash(model, messages, self.params)
-        if key in self.cache:
-            out = dict(self.cache[key])
-            out["cached"] = True
-            return out
+        cached = self.cache.get(key)
+        if cached is not None and cached.get("text"):
+            return {**cached, "cached": True}
 
         @retry(
             retry=retry_if_exception_type(RETRYABLE),
@@ -90,20 +95,32 @@ class DeepInfraClient:
                 model=model, messages=messages, **self.params
             )
 
-        t0 = time.monotonic()
-        resp = _call()
-        latency = time.monotonic() - t0
-        usage = getattr(resp, "usage", None)
-        tin = getattr(usage, "prompt_tokens", None)
-        tout = getattr(usage, "completion_tokens", None)
+        cost = 0.0
+        for _ in range(self.max_retries + 1):
+            t0 = time.monotonic()
+            resp = _call()
+            latency = time.monotonic() - t0
+            usage = getattr(resp, "usage", None)
+            tin = getattr(usage, "prompt_tokens", None)
+            tout = getattr(usage, "completion_tokens", None)
+            # DeepInfra's own figure when it sends one; else our price table.
+            provider_cost = getattr(usage, "estimated_cost", None)
+            cost += (
+                provider_cost if provider_cost is not None else self._cost(model, tin, tout) or 0
+            )
+            text = resp.choices[0].message.content or ""
+            if text:
+                break
         out = {
-            "text": resp.choices[0].message.content or "",
+            "text": text,
+            "finish_reason": resp.choices[0].finish_reason,
             "input_tokens": tin,
             "output_tokens": tout,
             "latency_s": round(latency, 3),
-            "cost_usd": self._cost(model, tin, tout),
+            "cost_usd": cost,  # summed over empty-reply retries: all of them are billed
             "cached": False,
             "hash": key,
         }
-        self.cache[key] = out
+        if text:
+            self.cache[key] = out
         return out

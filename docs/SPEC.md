@@ -132,7 +132,7 @@ Input conditions (`eval/conditions.py`):
 
 `json_record` must contain only information visible on the page (display names, printed values, corrected values as shown, ranges, flags only if `show_flags`), never internal IDs or answers.
 
-Run settings: temperature 0, fixed prompt template (saved with results), max 2 retries with backoff, response cached on disk by hash of (model, condition, prompt, image bytes). Output: `data/runs/<run_id>.jsonl` with raw text, parsed JSON (or parse error), latency, token usage, cost estimate.
+Run settings: temperature 0, fixed prompt template (saved with results), max 2 retries with backoff, response cached on disk by hash of (model, condition, prompt, image bytes). Output: `data/runs/<run_id>.jsonl` with raw text, finish reason, parsed JSON (or parse error), latency, token usage, cost (DeepInfra's `usage.estimated_cost` when sent, else the price table). An empty reply is retried up to `max_retries` times and never cached; a re-run asks again and appends the new row, and readers keep the last row per (task, model, condition).
 
 ## 9. Scoring (`score/`) — HUMAN-OWNED
 
@@ -179,3 +179,4 @@ Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
 - 2026-12-02: the legibility check OCRs only answer-bearing cells (value, flag, struck value, patient field), not row-level name/unit cells. Tesseract's English model misreads unit symbols on clean pages ('10³/µL' → '103/uL' at confidence ~55, 'mL/min/1.73m²' at 34), which flagged 3/20 clean slice tasks. After the change: 720 clean-page tasks, min confidence 70, none flagged. Fallback if this proves too narrow: compare OCR text with the expected text, mapping look-alike characters.
 - 2026-11-30: range jitter is relative to range width, not to the bound's value (±10% of 135 inverted Sodium's 135–145 range).
 - 2026-11-30: dates display as `14 Mar 2025` (`labbench/display.py`, shared by oracle and renderer so neither imports the other).
+- 2026-12-03: empty replies are provider glitches, not answers: gemini-3.1-pro returned 4/20 empty replies (0 output tokens) on `slice_v1`, all answered on retry. Scoring them as wrong would penalise the model for an infrastructure fault, so they are retried and not cached. Gemini's reported cost matched DeepInfra's `estimated_cost` exactly (no hidden reasoning tokens billed).
