@@ -36,6 +36,19 @@ presets:
     noise: light
     rotation_deg: 1.5
     dpi: 150
+  # medium without the knobs the renderer can't produce yet (stamp, noise, rotation).
+  # Baseline for the first sweep set until Phase 2 lands those.
+  medium_clean:
+    table_style: borderless
+    merged_headers: false
+    n_dates: 3
+    pages: 1
+    show_flags: true
+    stamp: none
+    corrections: 1
+    noise: clean
+    rotation_deg: 0
+    dpi: 150
   hard:
     table_style: borderless
     merged_headers: true

@@ -5,10 +5,11 @@ from pathlib import Path
 
 import pytest
 
+from labbench import package
 from labbench.eval import conditions
 from labbench.eval.run import done_keys, estimate, load_tasks, parse_json_object, run
 from labbench.package import build_dataset
-from labbench.schemas import PrivateTask, PublicTask
+from labbench.schemas import PrivateTask, PublicTask, ValidationResult
 
 MODEL = {"id": "fake/model", "label": "fake", "price_in_per_m": 1.0, "price_out_per_m": 2.0}
 
@@ -29,7 +30,7 @@ def test_public_private_split(dataset: Path):
         pub = json.loads(pub_path.read_text())
         assert set(pub) == set(PublicTask.model_fields)  # nothing extra leaks
         priv = PrivateTask.model_validate_json(priv_path.read_text())
-        assert priv.validation is None  # validator arrives in Phase 2
+        assert priv.validation is not None and priv.validation.status == "keep"
     assert (dataset / "tasks" / "manifest.csv").read_text().count("\n") == 5
 
 
@@ -110,3 +111,44 @@ def test_empty_reply_rows_are_retried_on_resume(tmp_path: Path):
     assert done_keys(out) == set()  # empty reply: ask again
     out.write_text(out.read_text() + json.dumps({**row, "raw_text": "{}"}) + "\n")
     assert done_keys(out) == {("t", "m", "image")}
+
+
+def test_sweep_varies_one_knob_at_a_time(tmp_path: Path):
+    tasks = build_dataset(
+        n_records=1,
+        seed=3,
+        preset_name="medium_clean",
+        data_dir=tmp_path,
+        design="sweep",
+        vary=["table_style", "dpi", "noise"],  # noise isn't renderable yet: skipped
+        set_name="s",
+    )
+    base = next(t for t in tasks if t.sweep_knob is None).knobs
+    variants = {(t.sweep_knob, getattr(t.knobs, t.sweep_knob)) for t in tasks if t.sweep_knob}
+    assert variants == {
+        ("table_style", "ruled"),
+        ("table_style", "zebra"),
+        ("dpi", 200),
+        ("dpi", 100),
+    }
+    for t in tasks:
+        assert t.split == ("sweep" if t.sweep_knob else "main")
+        if t.sweep_knob:  # exactly one knob differs from the baseline
+            diff = {k for k, v in t.knobs.model_dump().items() if v != base.model_dump()[k]}
+            assert diff == {t.sweep_knob}
+    assert len(list((tmp_path / "tasks" / "s" / "public").glob("*.json"))) == len(tasks)
+    assert not (tmp_path / "tasks" / "public").exists()  # sets don't touch the default folder
+
+
+def test_dropped_tasks_are_listed_not_written(tmp_path: Path, monkeypatch):
+    def drop_flags(manifest, task, **_):
+        if task.qtype == "flag_lookup":
+            return ValidationResult(status="drop", reasons=["test drop"])
+        return ValidationResult(status="keep")
+
+    monkeypatch.setattr(package, "validate_task", drop_flags)
+    kept = build_dataset(n_records=2, seed=0, preset_name="easy", data_dir=tmp_path)
+    assert {t.qtype for t in kept} == {"value_lookup"}
+    dropped = (tmp_path / "tasks" / "dropped.jsonl").read_text().splitlines()
+    assert len(dropped) == 2 and all("test drop" in line for line in dropped)
+    assert len(list((tmp_path / "tasks" / "public").glob("*.json"))) == 2

@@ -113,6 +113,10 @@ def check_supported(knobs: Knobs) -> None:
         unsupported.append(f"pages={knobs.pages}")
     if knobs.stamp != "none":
         unsupported.append(f"stamp={knobs.stamp}")
+    if knobs.noise != "clean":
+        unsupported.append(f"noise={knobs.noise}")
+    if knobs.rotation_deg != 0:
+        unsupported.append(f"rotation_deg={knobs.rotation_deg}")
     if unsupported:
         raise NotImplementedError(f"renderer does not support {unsupported} yet (Phase 2)")
 

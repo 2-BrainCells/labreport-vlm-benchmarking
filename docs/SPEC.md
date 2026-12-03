@@ -116,6 +116,9 @@ Plus, dataset-level:
 - `data/tasks/public/<task_id>.json`: `PublicTask` — task_id, image paths, question text, output_schema, instructions. Nothing else.
 - `data/tasks/private/<task_id>.json`: `PrivateTask` — expected answer, qtype, level, referents, knobs, record_id, seed, validation result, evidence cell ids.
 - `data/tasks/manifest.csv`: one row per task for analysis joins.
+- Every task is checked by the validator while the set is built (thresholds from `config/knobs.yaml` `validation`). `drop` → not written as a task, listed with reasons in `dropped.jsonl`; `flag` → written with `validation.status == "flag"`; `keep` → written.
+- `--set NAME` puts a set in `data/tasks/NAME/` (and `data/render/NAME/<variant>/`, `data/records/NAME/<variant>/`) so sets never overwrite each other.
+- `--design sweep`: each record is rendered with the baseline preset (variant `base`) and once per (knob, value) from `--vary`, only that knob changed. Task ids are `<record_id>_<variant>_qNN` (e.g. `r001000_dpi-100_q01`), `split="sweep"` and `sweep_knob` set on variants. Questions use the same RNG seed in every variant, so render-only knobs (`table_style`, `dpi`) give exactly paired tasks; data knobs (`n_dates`, `corrections`) change the record, so their tasks are paired by record only. Knob values the renderer can't produce yet are skipped with a printed message.
 
 ## 8. Evaluation (`eval/`)
 
@@ -180,3 +183,4 @@ Report (`analysis/report.ipynb` or a script writing to `data/reports/`):
 - 2026-11-30: range jitter is relative to range width, not to the bound's value (±10% of 135 inverted Sodium's 135–145 range).
 - 2026-11-30: dates display as `14 Mar 2025` (`labbench/display.py`, shared by oracle and renderer so neither imports the other).
 - 2026-12-03: empty replies are provider glitches, not answers: gemini-3.1-pro returned 4/20 empty replies (0 output tokens) on `slice_v1`, all answered on retry. Scoring them as wrong would penalise the model for an infrastructure fault, so they are retried and not cached. Gemini's reported cost matched DeepInfra's `estimated_cost` exactly (no hidden reasoning tokens billed).
+- 2026-12-03: first sweep set `layout_v1` uses baseline preset `medium_clean` (= `medium` without stamp, noise, rotation, which the renderer can't produce yet) and varies table_style, n_dates, corrections, dpi: 12 records × 9 variants × 2 qtypes = 216 tasks, all kept by the validator (min OCR confidence 91 even at 100 dpi). Known limits: only 12 independent question draws (flag answers 80 none / 21 H / 7 L), and no question targets a corrected value, so `corrections` is barely exercised until a correction-aware qtype exists.

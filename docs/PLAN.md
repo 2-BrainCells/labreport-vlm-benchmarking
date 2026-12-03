@@ -25,7 +25,7 @@ Tick items as they are done. Don't start a phase until the previous one runs end
 - [ ] [CLAUDE] Templates: `borderless`, `zebra`, `merged_headers`; multi-date columns; multi-page continuation
 - [ ] [CLAUDE] `render/degrade.py`: noise, blur, rotation, dpi; stamps and signatures as overlays recorded in the manifest
 - [ ] [CLAUDE] Handwritten corrections (strikethrough + handwritten-style font)
-- [ ] [CLAUDE] Wire validator into `package.py` (keep / drop / flag)
+- [x] [CLAUDE] Wire validator into `package.py` (keep / drop / flag); sweep design + `--set` folders (2026-12-03)
 - [ ] [HUMAN] Human spot-check of ~50 tasks → `validate/human_review.csv` + agreement rate
 
 ## Phase 3 — Full question set, conditions and models
