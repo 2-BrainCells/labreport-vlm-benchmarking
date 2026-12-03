@@ -93,9 +93,15 @@ class Referents(BaseModel):
     patient_field: str | None = None
 
 
+Focus = Literal["random", "correction", "neighbour_flag"]
+
+
 class Question(BaseModel):
     qtype: QType
     level: Level
+    # How the referent was chosen: at random, or aimed at a known failure mode
+    # (a hand-corrected value; a cell next to one with a different flag). SPEC §4.
+    focus: Focus = "random"
     text: str
     output_schema: dict[str, Any]  # JSON Schema shown to the model
     answer: dict[str, Any]  # expected answer, matches output_schema
@@ -119,6 +125,7 @@ class PrivateTask(BaseModel):
     seed: int
     qtype: QType
     level: Level
+    focus: Focus = "random"
     answer: dict[str, Any]
     referents: Referents
     evidence_cells: list[str]

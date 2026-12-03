@@ -65,6 +65,7 @@ def build_tasks(
         seed=seed,
         qtype=question.qtype,
         level=question.level,
+        focus=question.focus,
         answer=question.answer,
         referents=question.referents,
         evidence_cells=question.evidence_cells,
@@ -108,6 +109,7 @@ def build_dataset(
     design: Design = "main",
     vary: list[str] | None = None,
     set_name: str | None = None,
+    n_targeted: int = 0,
 ) -> list[PrivateTask]:
     """Generate, render, validate and package records with seeds seed..seed+n_records-1.
 
@@ -139,7 +141,7 @@ def build_dataset(
                     record.model_dump_json(indent=2), encoding="utf-8"
                 )
                 rng = random.Random(f"questions-{s}")
-                questions = make_questions(record, rng, qtypes, n_per_type)
+                questions = make_questions(record, rng, qtypes, n_per_type, n_targeted)
                 manifest = renderer.render(record, data_dir / "render" / sub / name)
                 prefix = f"{record.record_id}_{name}" if name else record.record_id
                 for j, q in enumerate(questions):
@@ -176,7 +178,17 @@ def build_dataset(
 def write_manifest_csv(tasks: list[PrivateTask], path: Path) -> None:
     """One row per task for analysis joins (ids, qtype, level, split, every knob)."""
     knob_names = list(tasks[0].knobs.model_dump()) if tasks else []
-    fields = ["task_id", "record_id", "seed", "qtype", "level", "split", "sweep_knob", "validation"]
+    fields = [
+        "task_id",
+        "record_id",
+        "seed",
+        "qtype",
+        "level",
+        "focus",
+        "split",
+        "sweep_knob",
+        "validation",
+    ]
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields + knob_names)
         w.writeheader()
@@ -188,6 +200,7 @@ def write_manifest_csv(tasks: list[PrivateTask], path: Path) -> None:
                     "seed": t.seed,
                     "qtype": t.qtype,
                     "level": t.level,
+                    "focus": t.focus,
                     "split": t.split,
                     "sweep_knob": t.sweep_knob or "",
                     "validation": t.validation.status if t.validation else "",
@@ -215,6 +228,12 @@ def main() -> None:
     ap.add_argument("--design", choices=["main", "sweep"], default="main")
     ap.add_argument("--set", dest="set_name", default=None, help="subfolder name for this set")
     ap.add_argument("--vary", default=None, help="sweep knobs, comma list (default: config)")
+    ap.add_argument(
+        "--targeted",
+        type=int,
+        default=0,
+        help="extra questions per record per failure mode (corrections, neighbour flags)",
+    )
     ap.add_argument("--preset", default="easy")
     ap.add_argument("--records", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)
@@ -233,6 +252,7 @@ def main() -> None:
         design=args.design,
         vary=args.vary.split(",") if args.vary else None,
         set_name=args.set_name,
+        n_targeted=args.targeted,
     )
     print(f"wrote {len(tasks)} tasks to {DATA_DIR / 'tasks' / (args.set_name or '')}")
 

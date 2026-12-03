@@ -102,3 +102,56 @@ def test_unimplemented_qtype_raises():
     r = generate_record(1, Knobs())
     with pytest.raises(NotImplementedError):
         make_questions(r, random.Random(1), ["trend"])
+
+
+def test_targeted_questions_leave_random_ones_unchanged():
+    r = generate_record(7, preset("medium_clean"))
+    plain = make_questions(r, random.Random(7))
+    targeted = make_questions(r, random.Random(7), n_targeted=2)
+    assert targeted[: len(plain)] == plain
+    assert {q.focus for q in plain} == {"random"}
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_correction_questions_ask_for_the_correction(seed):
+    r = generate_record(seed, Knobs(n_dates=3, corrections=3))
+    by_key = {(x.display_name, x.collected): x for x in r.results}
+    qs = [
+        q for q in make_questions(r, random.Random(seed), n_targeted=2) if q.focus == "correction"
+    ]
+    assert qs  # 3 corrections per record: at least one is unambiguous
+    for q in qs:
+        x = by_key[(q.referents.tests[0], q.referents.dates[0])]
+        assert q.qtype == "value_lookup" and x.printed_value is not None
+        assert q.answer == {"value": x.value, "unit": x.unit}  # not the struck-through value
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_neighbour_flag_questions_sit_next_to_a_different_flag(seed):
+    r = generate_record(seed, Knobs(n_dates=3))
+    dates = sorted({x.collected for x in r.results})
+    rows = sorted({x.row for x in r.results})
+    at = {(x.row, x.collected): x for x in r.results}
+    by_key = {(x.display_name, x.collected): x for x in r.results}
+    qs = make_questions(r, random.Random(seed), n_targeted=2)
+    asked = [(q.referents.tests[0], q.referents.dates[0]) for q in qs if q.qtype == "flag_lookup"]
+    assert len(asked) == len(set(asked))  # never the same result twice
+    for q in (q for q in qs if q.focus == "neighbour_flag"):
+        x = by_key[(q.referents.tests[0], q.referents.dates[0])]
+        assert q.answer == {"flag": x.flag or "none"}
+        di, ri = dates.index(x.collected), rows.index(x.row)
+        near = [(x.row, dates[i]) for i in (di - 1, di + 1) if 0 <= i < len(dates)]
+        near += [(rows[i], x.collected) for i in (ri - 1, ri + 1) if 0 <= i < len(rows)]
+        assert any(at[s].flag != x.flag for s in near if s in at)
+
+
+def test_neighbour_flag_answers_are_balanced():
+    answers = [
+        q.answer["flag"] != "none"
+        for seed in range(200)
+        for q in make_questions(
+            generate_record(seed, Knobs(n_dates=3)), random.Random(seed), n_targeted=2
+        )
+        if q.focus == "neighbour_flag"
+    ]
+    assert 0.4 < sum(answers) / len(answers) < 0.6
