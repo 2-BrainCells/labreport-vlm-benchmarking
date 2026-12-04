@@ -1,0 +1,25 @@
+{
+  "task_id": "r002036_noise-light_q01",
+  "images": [
+    "render/scan_v1/noise-light/r002036/page0.png"
+  ],
+  "question": "What flag is shown for Triglycerides on 30 Aug 2023?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

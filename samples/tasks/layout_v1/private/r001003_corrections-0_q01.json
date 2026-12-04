@@ -1,0 +1,46 @@
+{
+  "task_id": "r001003_corrections-0_q01",
+  "record_id": "r001003",
+  "seed": 1003,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "answer": {
+    "flag": "none"
+  },
+  "referents": {
+    "tests": [
+      "Creatinine"
+    ],
+    "dates": [
+      "2024-01-17"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "creatinine||name",
+    "creatinine|2024-01-17|value"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 0,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "corrections",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "none"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

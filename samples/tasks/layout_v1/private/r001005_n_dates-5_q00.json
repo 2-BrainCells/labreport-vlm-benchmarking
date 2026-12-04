@@ -1,0 +1,49 @@
+{
+  "task_id": "r001005_n_dates-5_q00",
+  "record_id": "r001005",
+  "seed": 1005,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 6.5,
+    "unit": "10³/µL"
+  },
+  "referents": {
+    "tests": [
+      "WBC count"
+    ],
+    "dates": [
+      "2025-02-06"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "wbc||name",
+    "wbc|2025-02-06|value",
+    "wbc||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 5,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 6.5,
+      "unit": "10³/µL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 94.0
+  }
+}

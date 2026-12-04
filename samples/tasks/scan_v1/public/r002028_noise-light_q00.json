@@ -1,0 +1,24 @@
+{
+  "task_id": "r002028_noise-light_q00",
+  "images": [
+    "render/scan_v1/noise-light/r002028/page0.png"
+  ],
+  "question": "What is the Creatinine result collected on 16 Jan 2025?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "unit"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

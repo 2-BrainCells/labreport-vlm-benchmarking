@@ -1,0 +1,24 @@
+{
+  "task_id": "r001001_corrections-0_q00",
+  "images": [
+    "render/layout_v1/corrections-0/r001001/page0.png"
+  ],
+  "question": "What is the LDL cholesterol result collected on 26 May 2023?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "unit"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

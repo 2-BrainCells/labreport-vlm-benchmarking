@@ -59,3 +59,44 @@ Per variant, every model has 0–2 errors out of 24, which is too few to tell va
   questions don't target corrected cells on purpose.
 - **Implausible values.** Some generated values are physiologically implausible (sodium 185
   mmol/L, HbA1c 2.4%), from the H/L value generator in `generate/record.py`.
+
+## scan_v1: noise sweep with targeted questions, 477 tasks × 3 models (2026-12-03/04, $1.50)
+
+40 records (seeds 2000–2039) from `medium_clean`, each rendered clean / light / heavy. Noise
+changes only the image, so each question is asked on exactly the same record three times.
+Each record has 4 questions: a random value, a random flag, a hand-corrected value
+(`correction`) and a flag next to a different flag (`neighbour_flag`). The validator kept
+424 tasks, flagged 53 (41 heavy, 12 light) and dropped none. No reply was empty or
+unparseable. The run hit the API key's spending limit after 445 Gemini calls and resumed
+the next day. Full table: `uv run python scripts/provisional_report.py --run scan_v1 --set scan_v1`.
+
+| | gemini-3.1-pro | qwen3-vl-235b | gemma4-26b |
+|---|---|---|---|
+| all | 461/477 (97%) | 394/477 (83%) | 406/477 (85%) |
+| correction, clean | 38/39 | 18/39 | 25/39 |
+| correction, light | 35/39 | 20/39 | 20/39 |
+| correction, heavy | 28/39 | 16/39 | 16/39 |
+| random + neighbour_flag, clean / light / heavy | 120 / 120 / 120 of 120 | 112 / 114 / 114 | 115 / 118 / 112 |
+
+Wrong answers on corrected values (135), classified against the record:
+
+| | struck-through value | both numbers joined (e.g. 63.76) | other |
+|---|---|---|---|
+| gemini-3.1-pro | 13 | 3 | 0 |
+| qwen3-vl-235b | 53 | 10 | 0 |
+| gemma4-26b | 36 | 18 | 2 (unit `10^9/μL`; a neighbouring date's value) |
+
+- **Joined digits on every model.** r002007 shows AST with "4" struck and "5" written beside
+  it. All three models answer 45 on all three renders. The strike through a single digit is
+  short but visible.
+- **Paired clean → heavy** (same question; b = right on clean and wrong on heavy, c = the
+  reverse; exact McNemar, uncorrected):
+  - Gemini: b=10, c=0, p=0.002
+  - Gemma: b=16, c=4, p=0.012
+  - Qwen: b=6, c=6, p=1
+  The open models already fail half the corrections on clean pages, so noise adds little
+  for Qwen.
+- **The OCR check misses most errors.** 99 of the 135 wrong correction answers are on
+  tasks it kept.
+- **Neighbour-flag questions are not hard.** 92–100% everywhere. The Qwen column-borrowing
+  seen in layout_v1 was concentrated in one record and did not generalise.

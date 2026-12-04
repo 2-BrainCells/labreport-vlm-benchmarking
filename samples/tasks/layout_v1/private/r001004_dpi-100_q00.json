@@ -1,0 +1,49 @@
+{
+  "task_id": "r001004_dpi-100_q00",
+  "record_id": "r001004",
+  "seed": 1004,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 25.0,
+    "unit": "U/L"
+  },
+  "referents": {
+    "tests": [
+      "ALT"
+    ],
+    "dates": [
+      "2023-08-18"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "alt||name",
+    "alt|2023-08-18|value",
+    "alt||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 100
+  },
+  "split": "sweep",
+  "sweep_knob": "dpi",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 25.0,
+      "unit": "U/L"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

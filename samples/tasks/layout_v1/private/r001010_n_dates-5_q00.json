@@ -1,0 +1,49 @@
+{
+  "task_id": "r001010_n_dates-5_q00",
+  "record_id": "r001010",
+  "seed": 1010,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 211.0,
+    "unit": "mmol/L"
+  },
+  "referents": {
+    "tests": [
+      "Sodium"
+    ],
+    "dates": [
+      "2025-03-20"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "sodium||name",
+    "sodium|2025-03-20|value",
+    "sodium||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 5,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 211.0,
+      "unit": "mmol/L"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 95.0
+  }
+}

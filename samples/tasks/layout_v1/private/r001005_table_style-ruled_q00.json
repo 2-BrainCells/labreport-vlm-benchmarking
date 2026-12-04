@@ -1,0 +1,49 @@
+{
+  "task_id": "r001005_table_style-ruled_q00",
+  "record_id": "r001005",
+  "seed": 1005,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 2.52,
+    "unit": "mIU/L"
+  },
+  "referents": {
+    "tests": [
+      "TSH"
+    ],
+    "dates": [
+      "2025-08-09"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "tsh||name",
+    "tsh|2025-08-09|value",
+    "tsh||unit"
+  ],
+  "knobs": {
+    "table_style": "ruled",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "table_style",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 2.52,
+      "unit": "mIU/L"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

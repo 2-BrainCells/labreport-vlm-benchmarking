@@ -1,0 +1,47 @@
+{
+  "task_id": "r001004_table_style-ruled_q01",
+  "record_id": "r001004",
+  "seed": 1004,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "answer": {
+    "flag": "H"
+  },
+  "referents": {
+    "tests": [
+      "HDL cholesterol"
+    ],
+    "dates": [
+      "2024-08-02"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "hdl||name",
+    "hdl|2024-08-02|value",
+    "hdl|2024-08-02|flag"
+  ],
+  "knobs": {
+    "table_style": "ruled",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "table_style",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "H"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 92.0
+  }
+}

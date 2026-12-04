@@ -1,0 +1,25 @@
+{
+  "task_id": "r002038_base_q03",
+  "images": [
+    "render/scan_v1/base/r002038/page0.png"
+  ],
+  "question": "What flag is shown for AST on 14 Jun 2025?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}
