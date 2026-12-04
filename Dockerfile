@@ -12,7 +12,7 @@ FROM python:3.12-slim-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        tesseract-ocr tesseract-ocr-eng fonts-dejavu-core fonts-liberation \
+        tesseract-ocr tesseract-ocr-eng fonts-dejavu-core fonts-liberation libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /uvx /bin/
