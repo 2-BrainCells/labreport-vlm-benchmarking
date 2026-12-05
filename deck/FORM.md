@@ -16,6 +16,6 @@ Python 3.12, uv, Pydantic (schemas as contracts between modules), Faker (synthet
 
 ## Links
 
-- GitHub repo (public): _to fill after publishing_
+- GitHub repo (public): https://github.com/2-BrainCells/labreport-vlm-benchmarking
 - Demo video: upload `deck/labreport-vlm-bench-demo.mp4` (YouTube unlisted or Google Drive, anyone with link), paste the link
 - Deck: `deck/labreport-vlm-bench.pdf`
