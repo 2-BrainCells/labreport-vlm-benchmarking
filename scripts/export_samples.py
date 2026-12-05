@@ -27,7 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA, OUT = ROOT / "data", ROOT / "samples"
 SETS = ["layout_v1", "scan_v1"]
 RUNS = ["slice_v1", "layout_v1", "scan_v1"]
-PAGE_RECORDS = {"scan_v1": ["r002002", "r002019"]}  # both show the struck-value failure
+PAGE_RECORDS = {
+    "scan_v1": ["r002002", "r002019", "r002030"]
+}  # struck-value failures; r002030 is the figure example
 GALLERY_RUN, GALLERY_SET = "scan_v1", "scan_v1"
 
 

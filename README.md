@@ -104,7 +104,7 @@ images.
 `samples/` contains:
 - every model answer from the three runs
 - every task file (what models saw, and the expected answers with their validation results)
-- full page images for two records in all three damage levels
+- full page images for three records in all three damage levels
 - a failure gallery: the answer row cut from the page, next to each model's answer
 
 See [`samples/README.md`](samples/README.md).

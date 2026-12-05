@@ -1,0 +1,1005 @@
+{
+  "record_id": "r002030",
+  "pdf_path": "render/scan_v1/noise-light/r002030/report.pdf",
+  "png_paths": [
+    "render/scan_v1/noise-light/r002030/page0.png"
+  ],
+  "page_size_pt": [
+    594.95996,
+    841.91998
+  ],
+  "cells": [
+    {
+      "cell_id": "patient|name",
+      "box": {
+        "page": 0,
+        "x0": 83.25,
+        "y0": 94.5,
+        "x1": 149.25,
+        "y1": 106.5
+      },
+      "text": "Jacob Mason"
+    },
+    {
+      "cell_id": "patient|id",
+      "box": {
+        "page": 0,
+        "x0": 364.5,
+        "y0": 94.5,
+        "x1": 420.75,
+        "y1": 106.5
+      },
+      "text": "PT-490089"
+    },
+    {
+      "cell_id": "patient|dob",
+      "box": {
+        "page": 0,
+        "x0": 113.25,
+        "y0": 108.0,
+        "x1": 172.5,
+        "y1": 120.0
+      },
+      "text": "18 Jul 1979"
+    },
+    {
+      "cell_id": "patient|sex",
+      "box": {
+        "page": 0,
+        "x0": 333.0,
+        "y0": 108.0,
+        "x1": 342.0,
+        "y1": 120.0
+      },
+      "text": "M"
+    },
+    {
+      "cell_id": "patient|physician",
+      "box": {
+        "page": 0,
+        "x0": 145.5,
+        "y0": 121.5,
+        "x1": 219.0,
+        "y1": 133.5
+      },
+      "text": "Dr. Taylor Ellis"
+    },
+    {
+      "cell_id": "header|2024-01-11",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 147.0,
+        "x1": 213.0,
+        "y1": 159.0
+      },
+      "text": "11 Jan 2024"
+    },
+    {
+      "cell_id": "header|2024-02-02",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 147.0,
+        "x1": 298.5,
+        "y1": 159.0
+      },
+      "text": "02 Feb 2024"
+    },
+    {
+      "cell_id": "header|2025-04-25",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 147.0,
+        "x1": 384.0,
+        "y1": 159.0
+      },
+      "text": "25 Apr 2025"
+    },
+    {
+      "cell_id": "glucose_fasting||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 166.5,
+        "x1": 129.0,
+        "y1": 178.5
+      },
+      "text": "Glucose, fasting"
+    },
+    {
+      "cell_id": "glucose_fasting||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 166.5,
+        "x1": 429.75,
+        "y1": 178.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "glucose_fasting||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 166.5,
+        "x1": 480.0,
+        "y1": 178.5
+      },
+      "text": "73–99"
+    },
+    {
+      "cell_id": "glucose_fasting|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 166.5,
+        "x1": 156.75,
+        "y1": 178.5
+      },
+      "text": "90"
+    },
+    {
+      "cell_id": "glucose_fasting|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 243.0,
+        "y0": 166.5,
+        "x1": 253.5,
+        "y1": 177.75
+      },
+      "text": "76"
+    },
+    {
+      "cell_id": "glucose_fasting|2024-02-02|printed",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 165.75,
+        "x1": 240.0,
+        "y1": 177.75
+      },
+      "text": "63"
+    },
+    {
+      "cell_id": "glucose_fasting|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 166.5,
+        "x1": 325.5,
+        "y1": 178.5
+      },
+      "text": "69"
+    },
+    {
+      "cell_id": "glucose_fasting|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 330.0,
+        "y0": 166.5,
+        "x1": 336.75,
+        "y1": 178.5
+      },
+      "text": "L"
+    },
+    {
+      "cell_id": "hba1c||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 184.5,
+        "x1": 78.75,
+        "y1": 196.5
+      },
+      "text": "HbA1c"
+    },
+    {
+      "cell_id": "hba1c||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 184.5,
+        "x1": 407.25,
+        "y1": 196.5
+      },
+      "text": "%"
+    },
+    {
+      "cell_id": "hba1c||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 184.5,
+        "x1": 486.0,
+        "y1": 196.5
+      },
+      "text": "4.0–5.7"
+    },
+    {
+      "cell_id": "hba1c|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 184.5,
+        "x1": 160.5,
+        "y1": 196.5
+      },
+      "text": "5.1"
+    },
+    {
+      "cell_id": "hba1c|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 184.5,
+        "x1": 243.0,
+        "y1": 196.5
+      },
+      "text": "5.1"
+    },
+    {
+      "cell_id": "hba1c|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 184.5,
+        "x1": 328.5,
+        "y1": 196.5
+      },
+      "text": "8.5"
+    },
+    {
+      "cell_id": "hba1c|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 333.0,
+        "y0": 184.5,
+        "x1": 342.0,
+        "y1": 196.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "sodium||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 202.5,
+        "x1": 84.0,
+        "y1": 214.5
+      },
+      "text": "Sodium"
+    },
+    {
+      "cell_id": "sodium||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 202.5,
+        "x1": 436.5,
+        "y1": 214.5
+      },
+      "text": "mmol/L"
+    },
+    {
+      "cell_id": "sodium||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 202.5,
+        "x1": 492.75,
+        "y1": 214.5
+      },
+      "text": "135–144"
+    },
+    {
+      "cell_id": "sodium|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 202.5,
+        "x1": 163.5,
+        "y1": 214.5
+      },
+      "text": "137"
+    },
+    {
+      "cell_id": "sodium|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 202.5,
+        "x1": 246.0,
+        "y1": 214.5
+      },
+      "text": "201"
+    },
+    {
+      "cell_id": "sodium|2024-02-02|flag",
+      "box": {
+        "page": 0,
+        "x0": 250.5,
+        "y0": 202.5,
+        "x1": 259.5,
+        "y1": 214.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "sodium|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 202.5,
+        "x1": 332.25,
+        "y1": 214.5
+      },
+      "text": "144"
+    },
+    {
+      "cell_id": "potassium||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 220.5,
+        "x1": 98.25,
+        "y1": 232.5
+      },
+      "text": "Potassium"
+    },
+    {
+      "cell_id": "potassium||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 220.5,
+        "x1": 436.5,
+        "y1": 232.5
+      },
+      "text": "mmol/L"
+    },
+    {
+      "cell_id": "potassium||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 220.5,
+        "x1": 486.0,
+        "y1": 232.5
+      },
+      "text": "3.4–5.2"
+    },
+    {
+      "cell_id": "potassium|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 220.5,
+        "x1": 160.5,
+        "y1": 232.5
+      },
+      "text": "3.7"
+    },
+    {
+      "cell_id": "potassium|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 220.5,
+        "x1": 243.0,
+        "y1": 232.5
+      },
+      "text": "4.9"
+    },
+    {
+      "cell_id": "potassium|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 220.5,
+        "x1": 328.5,
+        "y1": 232.5
+      },
+      "text": "5.1"
+    },
+    {
+      "cell_id": "creatinine||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 238.5,
+        "x1": 98.25,
+        "y1": 250.5
+      },
+      "text": "Creatinine"
+    },
+    {
+      "cell_id": "creatinine||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 238.5,
+        "x1": 429.75,
+        "y1": 250.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "creatinine||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 238.5,
+        "x1": 499.5,
+        "y1": 250.5
+      },
+      "text": "0.62–1.30"
+    },
+    {
+      "cell_id": "creatinine|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 238.5,
+        "x1": 167.25,
+        "y1": 250.5
+      },
+      "text": "0.85"
+    },
+    {
+      "cell_id": "creatinine|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 238.5,
+        "x1": 249.75,
+        "y1": 250.5
+      },
+      "text": "1.18"
+    },
+    {
+      "cell_id": "creatinine|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 238.5,
+        "x1": 335.25,
+        "y1": 250.5
+      },
+      "text": "1.41"
+    },
+    {
+      "cell_id": "creatinine|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 339.75,
+        "y0": 238.5,
+        "x1": 348.75,
+        "y1": 250.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "chol_total||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 256.5,
+        "x1": 129.75,
+        "y1": 268.5
+      },
+      "text": "Total cholesterol"
+    },
+    {
+      "cell_id": "chol_total||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 256.5,
+        "x1": 429.75,
+        "y1": 268.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "chol_total||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 256.5,
+        "x1": 480.0,
+        "y1": 268.5
+      },
+      "text": "0–191"
+    },
+    {
+      "cell_id": "chol_total|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 256.5,
+        "x1": 163.5,
+        "y1": 268.5
+      },
+      "text": "134"
+    },
+    {
+      "cell_id": "chol_total|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 256.5,
+        "x1": 246.0,
+        "y1": 268.5
+      },
+      "text": "128"
+    },
+    {
+      "cell_id": "chol_total|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 256.5,
+        "x1": 332.25,
+        "y1": 268.5
+      },
+      "text": "284"
+    },
+    {
+      "cell_id": "chol_total|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 336.75,
+        "y0": 256.5,
+        "x1": 345.0,
+        "y1": 268.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "ldl||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 274.5,
+        "x1": 125.25,
+        "y1": 286.5
+      },
+      "text": "LDL cholesterol"
+    },
+    {
+      "cell_id": "ldl||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 274.5,
+        "x1": 429.75,
+        "y1": 286.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "ldl||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 274.5,
+        "x1": 480.0,
+        "y1": 286.5
+      },
+      "text": "0–135"
+    },
+    {
+      "cell_id": "ldl|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 274.5,
+        "x1": 156.75,
+        "y1": 286.5
+      },
+      "text": "92"
+    },
+    {
+      "cell_id": "ldl|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 274.5,
+        "x1": 246.0,
+        "y1": 286.5
+      },
+      "text": "119"
+    },
+    {
+      "cell_id": "ldl|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 274.5,
+        "x1": 325.5,
+        "y1": 286.5
+      },
+      "text": "73"
+    },
+    {
+      "cell_id": "hdl||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 292.5,
+        "x1": 127.5,
+        "y1": 304.5
+      },
+      "text": "HDL cholesterol"
+    },
+    {
+      "cell_id": "hdl||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 292.5,
+        "x1": 429.75,
+        "y1": 304.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "hdl||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 292.5,
+        "x1": 480.0,
+        "y1": 304.5
+      },
+      "text": "43–92"
+    },
+    {
+      "cell_id": "hdl|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 292.5,
+        "x1": 156.75,
+        "y1": 304.5
+      },
+      "text": "69"
+    },
+    {
+      "cell_id": "hdl|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 292.5,
+        "x1": 240.0,
+        "y1": 304.5
+      },
+      "text": "27"
+    },
+    {
+      "cell_id": "hdl|2024-02-02|flag",
+      "box": {
+        "page": 0,
+        "x0": 244.5,
+        "y0": 292.5,
+        "x1": 250.5,
+        "y1": 304.5
+      },
+      "text": "L"
+    },
+    {
+      "cell_id": "hdl|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 292.5,
+        "x1": 325.5,
+        "y1": 304.5
+      },
+      "text": "43"
+    },
+    {
+      "cell_id": "triglycerides||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 310.5,
+        "x1": 110.25,
+        "y1": 322.5
+      },
+      "text": "Triglycerides"
+    },
+    {
+      "cell_id": "triglycerides||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 310.5,
+        "x1": 429.75,
+        "y1": 322.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "triglycerides||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 310.5,
+        "x1": 480.0,
+        "y1": 322.5
+      },
+      "text": "0–158"
+    },
+    {
+      "cell_id": "triglycerides|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 310.5,
+        "x1": 163.5,
+        "y1": 322.5
+      },
+      "text": "109"
+    },
+    {
+      "cell_id": "triglycerides|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 310.5,
+        "x1": 246.0,
+        "y1": 322.5
+      },
+      "text": "115"
+    },
+    {
+      "cell_id": "triglycerides|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 310.5,
+        "x1": 332.25,
+        "y1": 322.5
+      },
+      "text": "200"
+    },
+    {
+      "cell_id": "triglycerides|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 336.75,
+        "y0": 310.5,
+        "x1": 345.0,
+        "y1": 322.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "bilirubin_total||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 328.5,
+        "x1": 117.75,
+        "y1": 340.5
+      },
+      "text": "Bilirubin, total"
+    },
+    {
+      "cell_id": "bilirubin_total||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 328.5,
+        "x1": 429.75,
+        "y1": 340.5
+      },
+      "text": "mg/dL"
+    },
+    {
+      "cell_id": "bilirubin_total||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 328.5,
+        "x1": 486.0,
+        "y1": 340.5
+      },
+      "text": "0.1–1.2"
+    },
+    {
+      "cell_id": "bilirubin_total|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 328.5,
+        "x1": 160.5,
+        "y1": 340.5
+      },
+      "text": "0.5"
+    },
+    {
+      "cell_id": "bilirubin_total|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 328.5,
+        "x1": 243.0,
+        "y1": 340.5
+      },
+      "text": "0.3"
+    },
+    {
+      "cell_id": "bilirubin_total|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 328.5,
+        "x1": 328.5,
+        "y1": 340.5
+      },
+      "text": "1.7"
+    },
+    {
+      "cell_id": "bilirubin_total|2025-04-25|flag",
+      "box": {
+        "page": 0,
+        "x0": 333.0,
+        "y0": 328.5,
+        "x1": 342.0,
+        "y1": 340.5
+      },
+      "text": "H"
+    },
+    {
+      "cell_id": "wbc||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 346.5,
+        "x1": 102.0,
+        "y1": 358.5
+      },
+      "text": "WBC count"
+    },
+    {
+      "cell_id": "wbc||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 346.5,
+        "x1": 430.5,
+        "y1": 358.5
+      },
+      "text": "10³/µL"
+    },
+    {
+      "cell_id": "wbc||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 346.5,
+        "x1": 492.75,
+        "y1": 358.5
+      },
+      "text": "4.5–11.5"
+    },
+    {
+      "cell_id": "wbc|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 346.5,
+        "x1": 160.5,
+        "y1": 358.5
+      },
+      "text": "6.4"
+    },
+    {
+      "cell_id": "wbc|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 346.5,
+        "x1": 243.0,
+        "y1": 358.5
+      },
+      "text": "5.6"
+    },
+    {
+      "cell_id": "wbc|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 346.5,
+        "x1": 328.5,
+        "y1": 358.5
+      },
+      "text": "5.6"
+    },
+    {
+      "cell_id": "platelets||name",
+      "box": {
+        "page": 0,
+        "x0": 44.25,
+        "y0": 364.5,
+        "x1": 117.0,
+        "y1": 376.5
+      },
+      "text": "Platelet count"
+    },
+    {
+      "cell_id": "platelets||unit",
+      "box": {
+        "page": 0,
+        "x0": 396.75,
+        "y0": 364.5,
+        "x1": 430.5,
+        "y1": 376.5
+      },
+      "text": "10³/µL"
+    },
+    {
+      "cell_id": "platelets||range",
+      "box": {
+        "page": 0,
+        "x0": 447.75,
+        "y0": 364.5,
+        "x1": 492.75,
+        "y1": 376.5
+      },
+      "text": "132–449"
+    },
+    {
+      "cell_id": "platelets|2024-01-11|value",
+      "box": {
+        "page": 0,
+        "x0": 144.0,
+        "y0": 364.5,
+        "x1": 163.5,
+        "y1": 376.5
+      },
+      "text": "316"
+    },
+    {
+      "cell_id": "platelets|2024-02-02|value",
+      "box": {
+        "page": 0,
+        "x0": 226.5,
+        "y0": 364.5,
+        "x1": 246.0,
+        "y1": 376.5
+      },
+      "text": "231"
+    },
+    {
+      "cell_id": "platelets|2025-04-25|value",
+      "box": {
+        "page": 0,
+        "x0": 312.0,
+        "y0": 364.5,
+        "x1": 332.25,
+        "y1": 376.5
+      },
+      "text": "319"
+    }
+  ],
+  "overlays": [],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "light",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  }
+}
