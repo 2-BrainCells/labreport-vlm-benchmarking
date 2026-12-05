@@ -1,0 +1,47 @@
+{
+  "task_id": "r001006_n_dates-5_q01",
+  "record_id": "r001006",
+  "seed": 1006,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "answer": {
+    "flag": "H"
+  },
+  "referents": {
+    "tests": [
+      "Glucose, fasting"
+    ],
+    "dates": [
+      "2023-02-16"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "glucose_fasting||name",
+    "glucose_fasting|2023-02-16|value",
+    "glucose_fasting|2023-02-16|flag"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 5,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "H"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 93.0
+  }
+}

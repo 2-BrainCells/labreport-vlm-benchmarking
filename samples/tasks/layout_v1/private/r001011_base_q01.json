@@ -1,0 +1,46 @@
+{
+  "task_id": "r001011_base_q01",
+  "record_id": "r001011",
+  "seed": 1011,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "answer": {
+    "flag": "none"
+  },
+  "referents": {
+    "tests": [
+      "LDL cholesterol"
+    ],
+    "dates": [
+      "2023-04-04"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "ldl||name",
+    "ldl|2023-04-04|value"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "main",
+  "sweep_knob": null,
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "none"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

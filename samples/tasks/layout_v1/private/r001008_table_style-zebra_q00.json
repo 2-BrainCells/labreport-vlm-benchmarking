@@ -1,0 +1,49 @@
+{
+  "task_id": "r001008_table_style-zebra_q00",
+  "record_id": "r001008",
+  "seed": 1008,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 18.0,
+    "unit": "U/L"
+  },
+  "referents": {
+    "tests": [
+      "AST"
+    ],
+    "dates": [
+      "2023-09-28"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "ast||name",
+    "ast|2023-09-28|value",
+    "ast||unit"
+  ],
+  "knobs": {
+    "table_style": "zebra",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "table_style",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 18.0,
+      "unit": "U/L"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

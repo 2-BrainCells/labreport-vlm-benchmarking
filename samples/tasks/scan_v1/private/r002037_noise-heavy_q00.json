@@ -1,0 +1,50 @@
+{
+  "task_id": "r002037_noise-heavy_q00",
+  "record_id": "r002037",
+  "seed": 2037,
+  "qtype": "value_lookup",
+  "level": 1,
+  "focus": "random",
+  "answer": {
+    "value": 151.0,
+    "unit": "mg/dL"
+  },
+  "referents": {
+    "tests": [
+      "Triglycerides"
+    ],
+    "dates": [
+      "2024-11-12"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "triglycerides||name",
+    "triglycerides|2024-11-12|value",
+    "triglycerides||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "heavy",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "noise",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 151.0,
+      "unit": "mg/dL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

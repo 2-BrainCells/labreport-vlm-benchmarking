@@ -1,0 +1,47 @@
+{
+  "task_id": "r002028_noise-heavy_q03",
+  "record_id": "r002028",
+  "seed": 2028,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "focus": "neighbour_flag",
+  "answer": {
+    "flag": "none"
+  },
+  "referents": {
+    "tests": [
+      "Creatinine"
+    ],
+    "dates": [
+      "2024-04-22"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "creatinine||name",
+    "creatinine|2024-04-22|value"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "heavy",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "noise",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "none"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 85.0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "task_id": "r002017_noise-light_q02",
+  "record_id": "r002017",
+  "seed": 2017,
+  "qtype": "value_lookup",
+  "level": 1,
+  "focus": "correction",
+  "answer": {
+    "value": 4.8,
+    "unit": "mmol/L"
+  },
+  "referents": {
+    "tests": [
+      "Potassium"
+    ],
+    "dates": [
+      "2025-06-07"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "potassium||name",
+    "potassium|2025-06-07|value",
+    "potassium||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "light",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "noise",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 4.8,
+      "unit": "mmol/L"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 80.0
+  }
+}

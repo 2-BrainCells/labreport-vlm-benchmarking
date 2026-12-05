@@ -1,0 +1,25 @@
+{
+  "task_id": "r001010_dpi-200_q01",
+  "images": [
+    "render/layout_v1/dpi-200/r001010/page0.png"
+  ],
+  "question": "What flag is shown for TSH on 20 Mar 2025?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "r001009_table_style-zebra_q01",
+  "images": [
+    "render/layout_v1/table_style-zebra/r001009/page0.png"
+  ],
+  "question": "What flag is shown for Hemoglobin on 29 Dec 2024?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

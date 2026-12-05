@@ -1,0 +1,49 @@
+{
+  "task_id": "r001009_n_dates-5_q00",
+  "record_id": "r001009",
+  "seed": 1009,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 1.21,
+    "unit": "mg/dL"
+  },
+  "referents": {
+    "tests": [
+      "Creatinine"
+    ],
+    "dates": [
+      "2024-12-29"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "creatinine||name",
+    "creatinine|2024-12-29|value",
+    "creatinine||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 5,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 1.21,
+      "unit": "mg/dL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 95.0
+  }
+}

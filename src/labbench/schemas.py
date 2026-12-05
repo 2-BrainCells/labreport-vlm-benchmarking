@@ -93,9 +93,15 @@ class Referents(BaseModel):
     patient_field: str | None = None
 
 
+Focus = Literal["random", "correction", "neighbour_flag"]
+
+
 class Question(BaseModel):
     qtype: QType
     level: Level
+    # How the referent was chosen: at random, or aimed at a known failure mode
+    # (a hand-corrected value; a cell next to one with a different flag). SPEC §4.
+    focus: Focus = "random"
     text: str
     output_schema: dict[str, Any]  # JSON Schema shown to the model
     answer: dict[str, Any]  # expected answer, matches output_schema
@@ -119,6 +125,7 @@ class PrivateTask(BaseModel):
     seed: int
     qtype: QType
     level: Level
+    focus: Focus = "random"
     answer: dict[str, Any]
     referents: Referents
     evidence_cells: list[str]
@@ -140,7 +147,7 @@ class Box(BaseModel):
 
 
 class CellBox(BaseModel):
-    cell_id: str  # "<test_id>|<date>|<field>", field in {name, value, unit, range, flag}
+    cell_id: str  # "<test_id>|<date>|<field>", field in {name, value, printed, unit, range, flag}
     box: Box
     text: str  # text as rendered
 
@@ -158,6 +165,9 @@ class RenderManifest(BaseModel):
     cells: list[CellBox]
     overlays: list[Overlay]
     knobs: Knobs
+    # Signed rotation applied to each degraded page (degrees, counter-clockwise positive,
+    # about the page centre). Cell boxes are in unrotated PDF coordinates.
+    page_rotation_deg: list[float] = Field(default_factory=list)
 
 
 # ---------- validation ----------
@@ -183,6 +193,7 @@ class ModelResponse(BaseModel):
     condition: Condition
     prompt_hash: str
     raw_text: str
+    finish_reason: str | None = None  # provider's stop reason ("stop", "length", ...)
     parsed: dict[str, Any] | None = None
     parse_error: str | None = None
     latency_s: float | None = None

@@ -1,0 +1,24 @@
+{
+  "task_id": "r002015_noise-heavy_q00",
+  "images": [
+    "render/scan_v1/noise-heavy/r002015/page0.png"
+  ],
+  "question": "What is the Hemoglobin result collected on 11 Feb 2024?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "unit"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

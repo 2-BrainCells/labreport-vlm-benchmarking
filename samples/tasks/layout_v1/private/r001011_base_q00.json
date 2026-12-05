@@ -1,0 +1,49 @@
+{
+  "task_id": "r001011_base_q00",
+  "record_id": "r001011",
+  "seed": 1011,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 183.0,
+    "unit": "mg/dL"
+  },
+  "referents": {
+    "tests": [
+      "Total cholesterol"
+    ],
+    "dates": [
+      "2024-06-30"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "chol_total||name",
+    "chol_total|2024-06-30|value",
+    "chol_total||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "main",
+  "sweep_knob": null,
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 183.0,
+      "unit": "mg/dL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

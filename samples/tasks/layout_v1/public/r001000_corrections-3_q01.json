@@ -1,0 +1,25 @@
+{
+  "task_id": "r001000_corrections-3_q01",
+  "images": [
+    "render/layout_v1/corrections-3/r001000/page0.png"
+  ],
+  "question": "What flag is shown for HbA1c on 11 Nov 2022?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "r002011_noise-heavy_q03",
+  "images": [
+    "render/scan_v1/noise-heavy/r002011/page0.png"
+  ],
+  "question": "What flag is shown for Platelet count on 08 Feb 2024?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

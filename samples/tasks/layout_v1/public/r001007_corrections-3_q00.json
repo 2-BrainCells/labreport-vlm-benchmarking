@@ -1,0 +1,24 @@
+{
+  "task_id": "r001007_corrections-3_q00",
+  "images": [
+    "render/layout_v1/corrections-3/r001007/page0.png"
+  ],
+  "question": "What is the ALT result collected on 12 Nov 2023?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "unit"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

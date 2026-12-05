@@ -1,0 +1,49 @@
+{
+  "task_id": "r001009_corrections-3_q00",
+  "record_id": "r001009",
+  "seed": 1009,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 83.0,
+    "unit": "mg/dL"
+  },
+  "referents": {
+    "tests": [
+      "Triglycerides"
+    ],
+    "dates": [
+      "2025-06-19"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "triglycerides||name",
+    "triglycerides|2025-06-19|value",
+    "triglycerides||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 3,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "corrections",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 83.0,
+      "unit": "mg/dL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

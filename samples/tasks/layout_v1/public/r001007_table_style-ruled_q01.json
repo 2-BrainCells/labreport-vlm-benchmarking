@@ -1,0 +1,25 @@
+{
+  "task_id": "r001007_table_style-ruled_q01",
+  "images": [
+    "render/layout_v1/table_style-ruled/r001007/page0.png"
+  ],
+  "question": "What flag is shown for AST on 13 Jan 2023?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "flag": {
+        "type": "string",
+        "enum": [
+          "H",
+          "L",
+          "none"
+        ]
+      }
+    },
+    "required": [
+      "flag"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

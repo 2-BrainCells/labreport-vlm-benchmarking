@@ -1,0 +1,49 @@
+{
+  "task_id": "r001011_n_dates-1_q00",
+  "record_id": "r001011",
+  "seed": 1011,
+  "qtype": "value_lookup",
+  "level": 1,
+  "answer": {
+    "value": 99.0,
+    "unit": "mg/dL"
+  },
+  "referents": {
+    "tests": [
+      "LDL cholesterol"
+    ],
+    "dates": [
+      "2024-06-30"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "ldl||name",
+    "ldl|2024-06-30|value",
+    "ldl||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 1,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 99.0,
+      "unit": "mg/dL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

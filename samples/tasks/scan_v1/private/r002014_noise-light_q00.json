@@ -1,0 +1,50 @@
+{
+  "task_id": "r002014_noise-light_q00",
+  "record_id": "r002014",
+  "seed": 2014,
+  "qtype": "value_lookup",
+  "level": 1,
+  "focus": "random",
+  "answer": {
+    "value": 264.0,
+    "unit": "10³/µL"
+  },
+  "referents": {
+    "tests": [
+      "Platelet count"
+    ],
+    "dates": [
+      "2024-12-09"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "platelets||name",
+    "platelets|2024-12-09|value",
+    "platelets||unit"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 3,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "light",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "noise",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "value": 264.0,
+      "unit": "10³/µL"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 96.0
+  }
+}

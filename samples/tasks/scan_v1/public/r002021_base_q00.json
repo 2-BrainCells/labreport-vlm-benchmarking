@@ -1,0 +1,24 @@
+{
+  "task_id": "r002021_base_q00",
+  "images": [
+    "render/scan_v1/base/r002021/page0.png"
+  ],
+  "question": "What is the eGFR result collected on 10 Sep 2024?",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "unit"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}

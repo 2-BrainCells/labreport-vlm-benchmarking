@@ -1,0 +1,46 @@
+{
+  "task_id": "r001005_n_dates-5_q01",
+  "record_id": "r001005",
+  "seed": 1005,
+  "qtype": "flag_lookup",
+  "level": 2,
+  "answer": {
+    "flag": "none"
+  },
+  "referents": {
+    "tests": [
+      "WBC count"
+    ],
+    "dates": [
+      "2024-10-05"
+    ],
+    "patient_field": null
+  },
+  "evidence_cells": [
+    "wbc||name",
+    "wbc|2024-10-05|value"
+  ],
+  "knobs": {
+    "table_style": "borderless",
+    "merged_headers": false,
+    "n_dates": 5,
+    "pages": 1,
+    "show_flags": true,
+    "stamp": "none",
+    "corrections": 1,
+    "noise": "clean",
+    "rotation_deg": 0.0,
+    "dpi": 150
+  },
+  "split": "sweep",
+  "sweep_knob": "n_dates",
+  "validation": {
+    "status": "keep",
+    "reasons": [],
+    "rederived_answer": {
+      "flag": "none"
+    },
+    "max_overlap": 0.0,
+    "min_ocr_confidence": 95.0
+  }
+}

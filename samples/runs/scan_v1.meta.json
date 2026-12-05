@@ -1,0 +1,46 @@
+{
+  "prompt_version": "v1",
+  "system_prompt": "You are reading a medical laboratory report. Answer the question using only the document provided. Reply with a single JSON object that matches the given JSON schema and nothing else.",
+  "user_template": "{instructions}\\n\\nQuestion: {question}\\n\\nJSON schema:\\n{schema}",
+  "models": [
+    {
+      "id": "google/gemini-3.1-pro",
+      "label": "gemini-3.1-pro",
+      "role": "strong_proprietary",
+      "price_in_per_m": 2.0,
+      "price_out_per_m": 12.0,
+      "image_tokens": {
+        "fixed": 1084
+      }
+    },
+    {
+      "id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "label": "qwen3-vl-235b",
+      "role": "strong_open",
+      "price_in_per_m": 0.2,
+      "price_out_per_m": 0.88,
+      "image_tokens": {
+        "per_mpx": 977
+      }
+    },
+    {
+      "id": "google/gemma-4-26B-A4B-it",
+      "label": "gemma4-26b",
+      "role": "cheap_open",
+      "price_in_per_m": 0.07,
+      "price_out_per_m": 0.34,
+      "image_tokens": {
+        "fixed": 279
+      }
+    }
+  ],
+  "conditions": [
+    "image"
+  ],
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 1024,
+    "max_retries": 2,
+    "timeout_s": 120
+  }
+}
