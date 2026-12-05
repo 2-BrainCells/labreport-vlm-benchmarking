@@ -1,0 +1,33 @@
+$ cat data/tasks/scan_v1/public/r002030_noise-heavy_q02.json      # what the model sees (schema shortened)
+{
+  "task_id": "r002030_noise-heavy_q02",
+  "images": [
+    "render/scan_v1/noise-heavy/r002030/page0.png"
+  ],
+  "question": "What is the Glucose, fasting result collected on 02 Feb 2024?",
+  "output_schema": "{value: number, unit: string}",
+  "instructions": "Answer the question using only the lab report image(s). Copy test names, numbers and units exactly as printed. Reply with one JSON object that matches the JSON schema."
+}
+
+$ cat data/tasks/scan_v1/private/r002030_noise-heavy_q02.json     # never shown to models (excerpt)
+{
+  "task_id": "r002030_noise-heavy_q02",
+  "focus": "correction",
+  "answer": {
+    "value": 76.0,
+    "unit": "mg/dL"
+  },
+  "evidence_cells": [
+    "glucose_fasting||name",
+    "glucose_fasting|2024-02-02|value",
+    "glucose_fasting||unit"
+  ],
+  "validation": {
+    "status": "keep",
+    "rederived_answer": {
+      "value": 76.0,
+      "unit": "mg/dL"
+    },
+    "min_ocr_confidence": 83.0
+  }
+}

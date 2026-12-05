@@ -1,0 +1,25 @@
+$ docker run --rm labbench
+== 1/3 tests (boundary, generator, renderer, validator, eval runner) ==
+sssssssssssssssssssssssssssssssssssssss................................s [ 23%]
+ssssssssssssssssssssss.................................................. [ 47%]
+........................................................................ [ 71%]
+........................................................................ [ 94%]
+................                                                         [100%]
+242 passed, 62 skipped in 16.46s
+== 2/3 build a small sweep set: 3 records x clean/light/heavy scans, targeted questions ==
+   Building labbench @ file:///app
+validation: 30 keep, 6 flag, 0 drop
+wrote 36 tasks to /app/data/tasks/demo
+== 3/3 cost estimate for evaluating it on the model panel (no calls made) ==
+model              condition   calls     in tok  out tok    est $
+gemini-3.1-pro     image          36      44199     2880    0.123
+qwen3-vl-235b      image          36      81675     2880    0.019
+gemma4-26b         image          36      15219     2880    0.002
+estimated total $0.144 for calls not yet in demo.jsonl (heuristic; cached calls cost $0) — budget $2.00
+Done. Inspect:
+  data/render/demo/<variant>/<record>/page0.png   the page images models see
+  data/tasks/demo/public/*.json                    what models are given
+  data/tasks/demo/private/*.json                   answers + validation results
+  data/tasks/demo/manifest.csv                     one row per task
+To evaluate (costs money, needs DEEPINFRA_TOKEN in .env):
+  uv run python -m labbench.eval.run --tasks data/tasks/demo/public --run-id demo

@@ -1,0 +1,42 @@
+$ uv run python scripts/provisional_report.py --run scan_v1 --set scan_v1
+Run scan_v1 on scan_v1 (PROVISIONAL exact-match check)
+
+| | gemini-3.1-pro | qwen3-vl-235b | gemma4-26b |
+|---|---|---|---|
+| all |  461/477   97% |  394/477   83% |  406/477   85% |
+| noise=clean |  158/159   99% |  130/159   82% |  140/159   88% |
+| noise=light |  155/159   97% |  134/159   84% |  138/159   87% |
+| noise=heavy |  148/159   93% |  130/159   82% |  128/159   81% |
+| focus=random |  240/240  100% |  227/240   95% |  230/240   96% |
+|   random, clean |   80/80   100% |   75/80    94% |   77/80    96% |
+|   random, light |   80/80   100% |   76/80    95% |   78/80    98% |
+|   random, heavy |   80/80   100% |   76/80    95% |   75/80    94% |
+| focus=correction |  101/117   86% |   54/117   46% |   61/117   52% |
+|   correction, clean |   38/39    97% |   18/39    46% |   25/39    64% |
+|   correction, light |   35/39    90% |   20/39    51% |   20/39    51% |
+|   correction, heavy |   28/39    72% |   16/39    41% |   16/39    41% |
+| focus=neighbour_flag |  120/120  100% |  113/120   94% |  115/120   96% |
+|   neighbour_flag, clean |   40/40   100% |   37/40    92% |   38/40    95% |
+|   neighbour_flag, light |   40/40   100% |   38/40    95% |   40/40   100% |
+|   neighbour_flag, heavy |   40/40   100% |   38/40    95% |   37/40    92% |
+| light, OCR-flagged |   12/12   100% |   11/12    92% |   12/12   100% |
+| light, OCR-ok |  143/147   97% |  123/147   84% |  126/147   86% |
+| heavy, OCR-flagged |   36/41    88% |   24/41    59% |   24/41    59% |
+| heavy, OCR-ok |  112/118   95% |  106/118   90% |  104/118   88% |
+
+Paired clean vs damaged, same question (b: clean right -> damaged wrong; c: reverse)
+  all        gemini-3.1-pro  clean vs light n=159  b=3   c=0   p=0.25
+  all        gemini-3.1-pro  clean vs heavy n=159  b=10  c=0   p=0.00195
+  all        qwen3-vl-235b   clean vs light n=159  b=2   c=6   p=0.289
+  all        qwen3-vl-235b   clean vs heavy n=159  b=6   c=6   p=1
+  all        gemma4-26b      clean vs light n=159  b=8   c=6   p=0.791
+  all        gemma4-26b      clean vs heavy n=159  b=16  c=4   p=0.0118
+  correction gemini-3.1-pro  clean vs light n=39   b=3   c=0   p=0.25
+  correction gemini-3.1-pro  clean vs heavy n=39   b=10  c=0   p=0.00195
+  correction qwen3-vl-235b   clean vs light n=39   b=2   c=4   p=0.688
+  correction qwen3-vl-235b   clean vs heavy n=39   b=5   c=3   p=0.727
+  correction gemma4-26b      clean vs light n=39   b=8   c=3   p=0.227
+  correction gemma4-26b      clean vs heavy n=39   b=10  c=1   p=0.0117
+
+empty or unparseable replies: 0
+cost: gemini-3.1-pro $1.310, qwen3-vl-235b $0.173, gemma4-26b $0.017; total $1.500

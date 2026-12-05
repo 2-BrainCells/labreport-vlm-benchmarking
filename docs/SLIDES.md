@@ -1,4 +1,8 @@
-# Slide outline and demo-video script (draft for the developer)
+# Slide outline and demo-video script
+
+Built versions: `deck/labreport-vlm-bench.pdf` (`scripts/build_deck.py`) and a silent,
+captioned walkthrough `deck/labreport-vlm-bench-demo.mp4` (`scripts/build_video.py`).
+The script below is for recording a narrated version.
 
 Deck: PDF, at most 5 MB, 8 slides. Figures are in `docs/figures/`, rebuilt by
 `uv run python scripts/make_figures.py`. Every number below is in README.md or

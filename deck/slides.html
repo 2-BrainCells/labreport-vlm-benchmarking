@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>labreport-vlm-bench</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root {
+    --ink: #191919; --ink-2: #555; --rule: #e2e2e2; --accent: #257de0;
+    --wash: #f4f7fb; --warn: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; font-family: "DejaVu Sans", system-ui, sans-serif; color: var(--ink); }
+  .slide {
+    width: 13.333in; height: 7.5in; padding: 0.55in 0.75in 0.45in;
+    page-break-after: always; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+  h1 { font-size: 34pt; line-height: 1.15; margin: 0 0 0.25in; letter-spacing: -0.01em; }
+  h2 { font-size: 26pt; line-height: 1.2; margin: 0 0 0.25in; letter-spacing: -0.01em; }
+  .kicker { font-size: 12pt; color: var(--accent); font-weight: bold; letter-spacing: 0.04em;
+            text-transform: uppercase; margin-bottom: 0.12in; }
+  p, li { font-size: 16pt; line-height: 1.45; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: 0.08in; }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 12pt; }
+  .footer { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.25in;
+            display: flex; justify-content: space-between; font-size: 10pt; color: var(--ink-2); }
+  .cols { display: flex; gap: 0.45in; flex: 1; min-height: 0; }
+  .cols > div { flex: 1; min-width: 0; }
+  .fig { width: 100%; height: auto; display: block; }
+  .fill { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .fill img { max-width: 100%; max-height: 100%; }
+  .big { font-size: 60pt; font-weight: bold; line-height: 1; color: var(--accent); }
+  .stat { border-top: 2px solid var(--rule); padding-top: 0.12in; }
+  .stat p { margin: 0.06in 0 0; font-size: 14pt; }
+  .pipeline { display: flex; align-items: stretch; gap: 0.12in; margin: 0.2in 0 0.3in; }
+  .step { flex: 1; background: var(--wash); border-radius: 8px; padding: 0.16in 0.14in; }
+  .step b { display: block; font-size: 14pt; margin-bottom: 0.06in; }
+  .step span { font-size: 11.5pt; color: var(--ink-2); line-height: 1.35; display: block; }
+  .arrow { align-self: center; color: var(--ink-2); font-size: 18pt; }
+  .callout { background: var(--wash); border-left: 4px solid var(--accent); padding: 0.14in 0.2in;
+             font-size: 15pt; line-height: 1.4; margin-top: 0.15in; }
+  .pages { display: flex; gap: 0.3in; flex: 1; min-height: 0; margin-bottom: 0.35in; }
+  .pages figure { flex: 1; margin: 0; display: flex; flex-direction: column; min-height: 0; }
+  .pages img { width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top;
+               border: 1px solid var(--rule); border-radius: 4px; }
+  .pages figcaption { font-size: 12pt; color: var(--ink-2); margin-top: 0.06in; }
+  table { border-collapse: collapse; font-size: 14pt; width: 100%; }
+  th, td { text-align: left; padding: 0.07in 0.1in; border-bottom: 1px solid var(--rule); }
+  th { color: var(--ink-2); font-weight: normal; font-size: 12pt; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Innodata AI Hackathon · Track 2 · Visual Task Factory</div>
+  <h1 style="font-size:31pt">Can a vision-language model read a lab report<br>well enough to underwrite on?</h1>
+  <div class="cols" style="margin-top:0.2in">
+    <div>
+      <ul>
+        <li>Underwriters and claims teams copy lab values out of scanned medical records to price policies and decide coverage.</li>
+        <li>The costly errors are not unreadable pages. They are <b>plausible wrong answers</b>: the wrong row, the wrong date, a crossed-out number.</li>
+        <li>We built a factory that generates such reports with <b>exactly known answers</b>, and used it to find where today's models fail.</li>
+      </ul>
+    </div>
+    <div class="stat-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.3in;align-content:start">
+      <div class="stat"><div class="big">477</div><p>validated tasks in the main set</p></div>
+      <div class="stat"><div class="big">3</div><p>models: Gemini 3.1 Pro, Qwen3-VL-235B, Gemma 4 26B</p></div>
+      <div class="stat"><div class="big">0</div><p>answers taken from a model: every answer is computed in code</p></div>
+      <div class="stat"><div class="big">$2.27</div><p>total API spend, all runs</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>All patients, labs and values are synthetic.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The visual problem</div>
+  <h2>Synthetic reports, real difficulty</h2>
+  <div class="pages">
+    <figure><img src="assets/page_clean.jpg" alt="clean report"><figcaption>Clean render: table, units, lab-specific ranges, H/L flags, a hand correction</figcaption></figure>
+    <figure><img src="assets/page_heavy.jpg" alt="heavily damaged report"><figcaption>Same page, heavy scan damage: blur, faded ink, uneven light, noise, JPEG</figcaption></figure>
+    <div style="flex:1.1">
+      <ul>
+        <li>Real records can't be published. Synthetic ones give <b>unlimited, contamination-free tasks</b>.</li>
+        <li>Every report comes from a seed: patient, lab, 1–5 dates, ranges, out-of-range values, corrections.</li>
+        <li>Difficulty knobs: table style, number of dates, corrections, scan noise, rotation, resolution.</li>
+        <li>The same seed rebuilds <b>byte-identical</b> pages and tasks.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">The factory</div>
+  <h2>From a seed to a validated, scored task</h2>
+  <div class="pipeline">
+    <div class="step"><b>Generate</b><span>hidden patient record: tests, values, the lab's own ranges, flags, dates, corrections</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Ask</b><span>the oracle computes answers from the record; random questions plus questions aimed at failure modes</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Render</b><span>HTML → PDF (Chromium) → PNG; exact cell boxes measured from the PDF; scan damage</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Validate</b><span>re-read every answer from the PDF alone; check occlusion and OCR legibility</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Evaluate</b><span>public task only; DeepInfra models; cached, budget-capped, resumable</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Explain</b><span>exact scoring, paired clean-vs-damaged tests, failure gallery</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Models see <b>only</b> the image, the question and a JSON schema; answers stay in private files.</li>
+        <li>Each run checks its estimated cost against a cap, stops at the cap, and stops at the provider's spending limit. Re-runs cost $0.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Reproducible:</b> <code>docker run --rm labbench</code> runs 242 tests, builds a validated set and prices it, with no API key.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Validity</div>
+  <h2>Answers you can trust, checked independently of the generator</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>The validator <b>never imports the generator</b> (a test enforces this). It finds the row by test name and the column by date, reads the cell from the PDF's words and positions, and compares it with the expected answer.</li>
+        <li>It tells a struck-through value from its correction by the strike line, not by font.</li>
+        <li>It drops a task if an overlay covers more than 15% of the answer cell. It flags a task if OCR can't read the answer cell (confidence below 60).</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Evidence</th><th style="text-align:right">Result</th></tr>
+        <tr><td>Stress test: all table styles, 1/3/5 dates, corrections, hidden flags</td><td class="num">2,160 / 2,160 re-derived</td></tr>
+        <tr><td>Tampered answer (value + 1, changed flag)</td><td class="num">dropped</td></tr>
+        <tr><td>Overlay over the answer cell</td><td class="num">dropped</td></tr>
+        <tr><td>Main set, scan_v1</td><td class="num">424 keep · 53 flag · 0 drop</td></tr>
+        <tr><td>Rotated pages: OCR before / after un-rotating</td><td class="num">0–41 → 89–96</td></tr>
+        <tr><td>Automated tests (also in Docker)</td><td class="num">242 pass</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Task variation</div>
+  <h2>Random questions were too easy, so we targeted the failures</h2>
+  <div class="cols">
+    <div>
+      <p class="muted small" style="margin-top:0">First sweep (layout_v1, 216 tasks): table style, dates, corrections, dpi</p>
+      <table>
+        <tr><th>Model</th><th style="text-align:right">Random value + flag questions</th></tr>
+        <tr><td>gemini-3.1-pro</td><td class="num">216 / 216</td></tr>
+        <tr><td>gemma4-26b</td><td class="num">213 / 216</td></tr>
+        <tr><td>qwen3-vl-235b</td><td class="num">207 / 216</td></tr>
+      </table>
+      <div class="callout">Near the ceiling, but the few errors clustered on <b>hand-corrected values</b> and <b>flags next to other flags</b>.</div>
+    </div>
+    <div>
+      <p class="muted small" style="margin-top:0">Main set (scan_v1): 40 records × clean / light / heavy damage</p>
+      <ul>
+        <li>4 questions per record: a random value, a random flag, a <b>hand-corrected value</b>, and a <b>flag next to a different flag</b> (half H/L, half none).</li>
+        <li>Noise changes only the image, so each question is asked on the same record three times. That gives paired comparisons (McNemar).</li>
+        <li>Variation comes from content (seed) and appearance (knobs) separately; rewording is never used as variation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Finding 1</div>
+  <h2>Hand-corrected values break every model, in two different ways</h2>
+  <div class="cols">
+    <div style="flex:1.45" class="fill"><img src="../docs/figures/fig_corrections.png" alt="accuracy on corrected values by damage"></div>
+    <div>
+      <ul>
+        <li>All other questions: <b>93–100%</b> for every model, even on heavily damaged pages.</li>
+        <li><b>Open models</b> miss corrections even on clean pages: Qwen 46%, Gemma 64%.</li>
+        <li><b>Gemini</b> reads clean corrections (97%), but heavy damage drops it to 72%. On the same question it went from right to wrong 10 times and never back (exact McNemar p = 0.002).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>Provisional exact-match scoring · 6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Finding 2</div>
+  <h2>The wrong answers look right</h2>
+  <div class="cols">
+    <div class="fill" style="flex-direction:column;gap:0.15in">
+      <img src="../docs/figures/fig_example.png" alt="struck 63 corrected to 76" style="max-height:48%">
+      <img src="../docs/figures/fig_error_types.png" alt="error types" style="max-height:48%">
+    </div>
+    <div style="flex:0.7">
+      <ul>
+        <li><b>102 of 135</b> wrong answers are the <b>crossed-out number</b>: a real value printed on the page.</li>
+        <li><b>31</b> join both numbers into one that appears nowhere, e.g. <b>63.76</b>.</li>
+        <li>The OCR legibility check passes <b>99 of the 135</b>, so a "readability" filter would not catch them.</li>
+      </ul>
+      <div class="callout">For an insurer this is the worst error: specific, plausible and wrong.</div>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>Provisional exact-match scoring · 7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Honest scope</div>
+  <h2>Limits and next steps</h2>
+  <div class="cols">
+    <div>
+      <p class="small muted" style="margin:0 0 0.08in">Not built yet</p>
+      <ul>
+        <li>Only the image input. The OCR-text and clean-JSON conditions, which separate perception from reasoning, are next.</li>
+        <li>Two question types (value, flag). Trends, range comparison and "list all abnormal" are specified but not built.</li>
+        <li>No multi-page reports, merged headers or stamps. The handwriting is a serif font, not a script font.</li>
+        <li>Scoring is a provisional exact-match check; the hand-written scorer and statistics are in progress. No human agreement study yet.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="small muted" style="margin:0 0 0.08in">What this already gives an insurer</p>
+      <ul>
+        <li>A <b>reproducible test</b> for one specific, costly failure: corrections on scanned records.</li>
+        <li>A factory that turns each new failure hypothesis into <b>validated, paired tasks</b> in minutes, for under $2 a run.</li>
+        <li>Everything is inspectable: <code>samples/</code> has every model answer, every task and a failure gallery.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench · built with Claude Code (Claude Opus 5.5) under developer direction</span><span>8</span></div>
+</section>
+
+</body>
+</html>
