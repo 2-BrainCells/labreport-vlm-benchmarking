@@ -189,10 +189,18 @@ def main() -> None:
         (
             with_caption(
                 slide(pdf, 8),
-                "Not built yet: OCR-text and JSON conditions, more question types, multi-page "
-                "reports, stamps. Everything shown is in the repository and samples/.",
+                "Built on ComplexityWorld (arXiv:2608.07584). New here: a validator independent "
+                "of the generator, one setting changed at a time, and scanned documents.",
             ),
-            10,
+            11,
+        ),
+        (
+            with_caption(
+                slide(pdf, 9),
+                "For Innodata and Synodex: pre-deployment tests and exactly labelled, "
+                "privacy-safe data. Not built yet: OCR-text and JSON conditions, more question types.",
+            ),
+            11,
         ),
     ]
     with tempfile.TemporaryDirectory() as tmp:

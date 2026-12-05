@@ -4,7 +4,7 @@ Built versions: `deck/labreport-vlm-bench.pdf` (`scripts/build_deck.py`) and a s
 captioned walkthrough `deck/labreport-vlm-bench-demo.mp4` (`scripts/build_video.py`).
 The script below is for recording a narrated version.
 
-Deck: PDF, at most 5 MB, 8 slides. Figures are in `docs/figures/`, rebuilt by
+Deck: PDF, at most 5 MB, 9 slides. Figures are in `docs/figures/`, rebuilt by
 `uv run python scripts/make_figures.py`. Every number below is in README.md or
 docs/RUN_NOTES.md; update both if the hand-written scorer changes them.
 
@@ -38,7 +38,13 @@ docs/RUN_NOTES.md; update both if the hand-written scorer changes them.
 7. **The wrong answers look right.** `fig_error_types.png` + `fig_example.png`.
    - 102 of 135 wrong answers are the crossed-out number, and 31 join both numbers (63.76).
    - The OCR legibility check passes 99 of the 135.
-8. **Limits and next steps.**
+8. **Builds on ComplexityWorld** (arXiv:2608.07584; full comparison in TECHNICAL.md §10).
+   - Taken: seeded generate → render → verify, mutation tests, exact McNemar.
+   - New: a validator independent of the generator, one setting changed at a time, scanned
+     documents in an underwriting domain. Also where it is stronger.
+9. **Limits, and what this gives Innodata.**
+   - For Innodata/Synodex: pre-deployment tests, privacy-safe labelled data, and new test
+     sets in minutes.
    - Built so far: only the image condition and 2 question types. No multi-page reports or
      stamps yet. The handwriting is a serif font. Scoring is provisional.
    - Next: the OCR-text and JSON conditions (separating perception from reasoning), more

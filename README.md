@@ -49,6 +49,27 @@ must match exactly; units are compared after Unicode normalisation. The hand-wri
 (`score/`) is in progress. Every failure class above was checked by hand against the page
 images; see `samples/gallery/` and [`docs/RUN_NOTES.md`](docs/RUN_NOTES.md).
 
+## Builds on ComplexityWorld, and why it matters for Innodata
+
+The pipeline follows [ComplexityWorld](https://arxiv.org/abs/2608.07584) (Pan, Li and Tang,
+2026): seeded generation, answers computed in code, a verifier, and mutation tests of that
+verifier. Three things are new here, each answering a limitation the paper states:
+- **An independent validator.** The paper's generator and verifier share code. Ours never
+  imports the generator, and re-reads every answer from the rendered PDF.
+- **One setting changed at a time** on the same records, so a paired test can show that scan
+  damage caused an error. The paper's presentation study changed several factors at once.
+- **Scanned-looking documents.** Noise, rotation and resolution are settings, in a domain
+  where errors cost money.
+
+For Innodata, whose Synodex extracts data from medical records for insurers, this is a
+privacy-safe way to:
+- test document models before deployment
+- produce exactly labelled training data for known failures
+- turn each new failure idea into a validated test set for under $2 per three-model run
+
+Full comparison, including where ComplexityWorld is stronger:
+[`docs/TECHNICAL.md`](docs/TECHNICAL.md) §10–11.
+
 ## How it works
 
 1. **Generate** a hidden patient record: tests, values, units, the lab's own reference

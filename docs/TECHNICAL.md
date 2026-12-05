@@ -142,3 +142,46 @@ Variation comes from **content** and from **appearance**, controlled separately:
   replies, spending-limit stop).
 - **Failure cases.** Each one was checked against the page image; see
   [`RUN_NOTES.md`](RUN_NOTES.md) and `samples/gallery/`.
+
+## 10. Inspiration: ComplexityWorld, and what is new
+
+The design builds on **ComplexityWorld** (Pan, Li and Tang, *ComplexityWorld: Benchmarking
+Vision-Language Models on Verifiable Visual Decision Making*, arXiv:2608.07584, 2026;
+[link](https://arxiv.org/abs/2608.07584)). It has 390 synthetic visual decision tasks (maps,
+boards, grids), each produced by a seeded generator, a solver and an executable verifier.
+
+**Taken from it**
+- The generate → render → verify pipeline, with seeded generation and answers computed in code.
+- Mutation testing the checker: they altered 596 outputs to test their verifier (§3.3); our
+  validator tests do the same with tampered answers and covered cells.
+- Exact McNemar tests on paired items (§5.3).
+- Comparing the image with an explicit data record (§5.2). This is the source of our planned
+  OCR-text and JSON input conditions, which are not built yet (section 8 above).
+
+**Different here.** Each row answers a limitation the paper states (§ numbers in this section refer to the paper).
+
+| ComplexityWorld | This project |
+|---|---|
+| "Generation and verification share task-specific code", so its mutation test is "behavioural evidence only" (§3.3). | The validator never imports the generator (enforced by `tests/test_import_boundaries.py`) and re-derives every answer from the rendered PDF alone. |
+| §5.3 changes framing, layout, icons, wording and labels together, so it "measures presentation sensitivity rather than the causal effect of one design choice". | Sweep sets change **one setting at a time on the same records**, so a paired test attributes an effect to that setting (scan damage → Gemini right-to-wrong on 10 questions, never the reverse, p = 0.002). |
+| Clean synthetic scenes; performance "may differ on noisier real-world imagery" (§6). | Scan damage, rotation and resolution are settings, and damage is what broke Gemini on corrections. |
+| No difficulty settings are described. | Table style, number of dates, corrections, noise, rotation and dpi. |
+| Puzzle-like decision worlds; documents, OCR, tables and medical content are not covered. | Medical lab reports read for insurance underwriting, where a wrong answer has a cost. |
+
+**Where ComplexityWorld is stronger.** It covers 39 worlds and 29 decision categories, where
+we have 2 question types, both lookups. Its verifier accepts any feasible solution, which is
+harder than checking one correct answer. It has run the image-vs-record comparison and Holm
+correction for multiple comparisons; we have neither yet.
+
+## 11. Why this matters for Innodata
+
+- **Checking document models before deployment.** Innodata's Synodex extracts data from
+  medical records for insurers. The factory tests whether a model is safe for that work, and
+  exposes failures such as reading the crossed-out number, before any real patient data is
+  involved.
+- **Training data with exact labels.** The factory produces privacy-safe tasks with
+  independently validated answers, aimed at a known failure. Evaluating one task costs about
+  $0.003 on the model panel used here.
+- **A repeatable evaluation service.** Each new failure idea (a new layout, a new kind of
+  damage, a new question type) becomes a validated, paired test set in minutes, and a
+  three-model run costs under $2.

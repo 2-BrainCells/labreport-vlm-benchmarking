@@ -63,7 +63,7 @@
   <div class="cols" style="margin-top:0.2in">
     <div>
       <ul>
-        <li>Underwriters and claims teams copy lab values out of scanned medical records to price policies and decide coverage.</li>
+        <li>Underwriters, and services such as Innodata's <b>Synodex</b>, extract lab values from scanned medical records to price policies and decide coverage.</li>
         <li>The costly errors are not unreadable pages. They are <b>plausible wrong answers</b>: the wrong row, the wrong date, a crossed-out number.</li>
         <li>We built a factory that generates such reports with <b>exactly known answers</b>, and used it to find where today's models fail.</li>
       </ul>
@@ -222,10 +222,39 @@
   <div class="footer"><span>labreport-vlm-bench</span><span>Provisional exact-match scoring · 7</span></div>
 </section>
 
-<!-- 8 -->
+<!-- 8: related work -->
+<section class="slide">
+  <div class="kicker">Builds on ComplexityWorld</div>
+  <h2>What we took, and what is new</h2>
+  <p class="small muted" style="margin:-0.12in 0 0.15in">Pan, Li &amp; Tang, <i>ComplexityWorld: Benchmarking Vision-Language Models on Verifiable Visual Decision Making</i>, arXiv:2608.07584 (2026)</p>
+  <div class="cols">
+    <div style="flex:0.62">
+      <p class="small muted" style="margin:0 0 0.08in">Taken from it</p>
+      <ul>
+        <li>Seeded generate → render → verify; answers computed in code</li>
+        <li>Mutation tests of the checker</li>
+        <li>Exact McNemar on paired items</li>
+        <li>Image vs. explicit-record comparison (planned here)</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>ComplexityWorld states</th><th>Here</th></tr>
+        <tr><td>Generator and verifier share code: verification is "behavioural evidence only" (§3.3)</td><td>Validator <b>never imports the generator</b>; re-reads answers from the PDF</td></tr>
+        <tr><td>§5.3 changes several factors at once: "presentation sensitivity rather than the causal effect"</td><td><b>One setting at a time</b>, same records, paired test (p = 0.002)</td></tr>
+        <tr><td>Clean scenes; "may differ on noisier real-world imagery" (§6)</td><td><b>Scan damage, rotation, dpi</b> as settings</td></tr>
+        <tr><td>Decision puzzles; no documents, OCR or tables</td><td>Medical lab reports for <b>underwriting</b></td></tr>
+      </table>
+      <p class="small muted" style="margin-top:0.12in">Where it is stronger: 39 worlds and 29 decision types vs. our 2 lookup types; it accepts any feasible answer; it has run the image-vs-record study.</p>
+    </div>
+  </div>
+  <div class="footer"><span>labreport-vlm-bench</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
 <section class="slide">
   <div class="kicker">Honest scope</div>
-  <h2>Limits and next steps</h2>
+  <h2>Limits, and what this gives Innodata</h2>
   <div class="cols">
     <div>
       <p class="small muted" style="margin:0 0 0.08in">Not built yet</p>
@@ -237,15 +266,16 @@
       </ul>
     </div>
     <div>
-      <p class="small muted" style="margin:0 0 0.08in">What this already gives an insurer</p>
+      <p class="small muted" style="margin:0 0 0.08in">What this gives Innodata</p>
       <ul>
-        <li>A <b>reproducible test</b> for one specific, costly failure: corrections on scanned records.</li>
-        <li>A factory that turns each new failure hypothesis into <b>validated, paired tasks</b> in minutes, for under $2 a run.</li>
+        <li>A <b>pre-deployment test</b> for document models on medical records (Synodex's work), exposing failures such as the crossed-out number without real patient data.</li>
+        <li><b>Exactly labelled, privacy-safe training data</b> aimed at known failures.</li>
+        <li>Each new failure idea becomes <b>validated, paired tasks</b> in minutes; a three-model run costs under $2.</li>
         <li>Everything is inspectable: <code>samples/</code> has every model answer, every task and a failure gallery.</li>
       </ul>
     </div>
   </div>
-  <div class="footer"><span>labreport-vlm-bench · built with Claude Code (Claude Opus 5.5) under developer direction</span><span>8</span></div>
+  <div class="footer"><span>labreport-vlm-bench · built with Claude Code (Claude Opus 5.5) under developer direction</span><span>9</span></div>
 </section>
 
 </body>
