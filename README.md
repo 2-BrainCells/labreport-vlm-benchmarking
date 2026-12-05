@@ -15,6 +15,8 @@ synthetic.
 **Models read a crossed-out number instead of its handwritten correction, and scan damage
 makes it worse.**
 
+![Accuracy on hand-corrected values by scan damage](docs/figures/fig_corrections.png)
+
 On 477 tasks (40 records, each rendered clean, lightly damaged and heavily damaged), every
 model reads ordinary values and flags almost perfectly. The exception is a value that has
 been struck through and corrected by hand:
@@ -39,6 +41,8 @@ been struck through and corrected by hand:
 - **The OCR check misses most of these errors.** 99 of the 135 happen on tasks where
   Tesseract reads the answer cell with confidence ≥ 60, so a legibility filter would not
   catch them.
+
+![What the wrong answers were](docs/figures/fig_error_types.png)
 
 Scores come from a provisional exact-match check (`scripts/provisional_report.py`). Numbers
 must match exactly; units are compared after Unicode normalisation. The hand-written scorer
